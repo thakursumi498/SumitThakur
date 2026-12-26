@@ -54,6 +54,8 @@ Development and ordinary previews support pages, client validation, and mocked f
 
 ## Preview and production release
 
+> **Demo mode (temporary):** the launch check only reports blockers, and pushes to `main` deploy automatically. Before the real launch, restore `--vercel-production` on the `prebuild` script in `package.json`, and decide whether to disable `main` auto-deploys again in `vercel.json`.
+
 1. Open the feature branch's protected preview as an authorized reviewer. Review desktop and mobile navigation, all project media, About, Services, Skills, Contact, both resume modes, Playground, footer, and Privacy. Verify responsive layout, reduced-motion/WebGL fallback, expected noindex, asset responses, console and network health, and cache/security headers. In standard Preview, confirm the safe unavailable form state or test the browser states with local mocks. Use [the checklist](./PRODUCTION-CHECKLIST.md) to record owner review.
 2. Approve content, final CV, contact setup, hosting plan, privacy settings, and canonical domain. Confirm the exact `main` commit passed `quality`, the Git tree is clean, and the project and team shown by Vercel are the approved ones. Use a clean checkout containing only the reviewed commit and local Vercel link metadata. Configure Production environment values in Vercel. From that checkout, an authorized operator can stage a cloud build using the supported CLI. [Vercel CLI](https://vercel.com/docs/cli/deploy)
 

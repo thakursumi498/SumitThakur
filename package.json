@@ -5,7 +5,7 @@
   "description": "Personal portfolio website for Sumit Thakur — Software Engineer & Creative Developer.",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-content.mjs --vercel-production",
+    "prebuild": "node scripts/check-content.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
