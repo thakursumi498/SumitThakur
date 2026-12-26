@@ -1,0 +1,12 @@
+export { BackToTopButton, type BackToTopButtonProps } from "./BackToTopButton";
+export { FooterAvailability, type FooterAvailabilityProps } from "./FooterAvailability";
+export { FooterContactCTA, type FooterContactCTAProps } from "./FooterContactCTA";
+export { FooterContactLinks, type FooterContactLinksProps } from "./FooterContactLinks";
+export { FooterCopyright, type FooterCopyrightProps } from "./FooterCopyright";
+export { FooterLocalTime, type FooterLocalTimeProps } from "./FooterLocalTime";
+export { FooterNavigation, type FooterNavigationProps } from "./FooterNavigation";
+export { FooterPortrait, type FooterPortraitProps } from "./FooterPortrait";
+export { FooterSocialLinks, type FooterSocialLinksProps } from "./FooterSocialLinks";
+export { FooterWordmark, type FooterWordmarkProps } from "./FooterWordmark";
+export { GlobalFooter } from "./GlobalFooter";
+export { GlobalFooterClient, type GlobalFooterClientProps } from "./GlobalFooterClient";

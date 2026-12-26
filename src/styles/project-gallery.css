@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Project Gallery (Prompt 18 Sections 28–31)
+   One native horizontal scroll-snap track serves mouse, keyboard, trackpad and touch.
+   GSAP only tweens `scrollLeft` for button/keyboard navigation (masked horizontal slide).
+   ========================================================================== */
+
+@layer components {
+  .pg {
+    position: relative;
+    width: 100%;
+  }
+
+  .pg-viewport {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--pm-bg, var(--cs-media-bg, #f1f1f1));
+  }
+
+  .pg-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pg-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pg-track[data-gallery-animating="true"] {
+    scroll-snap-type: none;
+  }
+
+  .pg-slide {
+    position: relative;
+    flex: 0 0 100%;
+    aspect-ratio: var(--pg-ar, 16 / 10);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+  }
+
+  .pg-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .pg-counter {
+    font-size: 0.875rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--cs-muted, #66686b);
+  }
+
+  .pg-counter strong {
+    font-weight: 500;
+    color: var(--cs-fg, #1c1d20);
+  }
+
+  .pg-controls {
+    display: inline-flex;
+    gap: 0.75rem;
+  }
+
+  .pg-thumbs {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+  }
+
+  .pg-thumb {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(4.25rem, 8vw, 6rem);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--cs-border, #d8d8d8);
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.62;
+    transition:
+      opacity 0.3s var(--ease-standard),
+      border-color 0.3s var(--ease-standard);
+  }
+
+  .pg-thumb:hover,
+  .pg-thumb:focus-visible,
+  .pg-thumb[aria-current="true"] {
+    opacity: 1;
+  }
+
+  .pg-thumb[aria-current="true"] {
+    border-color: var(--color-electric-blue);
+  }
+
+  .pg-thumb:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-track {
+      scroll-behavior: auto;
+    }
+
+    .pg-thumb {
+      transition: none;
+    }
+  }
+}

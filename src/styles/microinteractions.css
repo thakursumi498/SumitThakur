@@ -1,0 +1,637 @@
+/* ==========================================================================
+   Phase 8.4 — Microinteractions, Command Palette, Toasts, Arrows & Playground
+   Palette: Charcoal #1C1D20 · White #FFFFFF · Off-White #F1F1F1 · Electric Blue #455CE9
+   ========================================================================== */
+
+@layer components {
+  /* ── 01. Animated Directional Arrows (Section 06) ─────────────────────── */
+  .mi-arrow-swap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .mi-arrow-swap-primary,
+  .mi-arrow-swap-clone {
+    transition: transform 0.3s var(--ease-standard);
+  }
+
+  .mi-arrow-swap-clone {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(-110%, 110%, 0);
+  }
+
+  .mi-arrow-slide,
+  .mi-arrow-down,
+  .mi-arrow-accordion {
+    transition: transform 0.28s var(--ease-standard);
+  }
+
+  .mi-arrow-accordion[data-expanded="true"] {
+    transform: rotate(180deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mi-arrow-trigger:hover .mi-arrow-swap-primary,
+    .mi-arrow-trigger:focus-visible .mi-arrow-swap-primary {
+      transform: translate3d(110%, -110%, 0);
+    }
+
+    .mi-arrow-trigger:hover .mi-arrow-swap-clone,
+    .mi-arrow-trigger:focus-visible .mi-arrow-swap-clone {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .mi-arrow-trigger:hover .mi-arrow-slide,
+    .mi-arrow-trigger:focus-visible .mi-arrow-slide {
+      transform: translate3d(3.5px, 0, 0);
+    }
+
+    .mi-arrow-trigger:hover .mi-arrow-down,
+    .mi-arrow-trigger:focus-visible .mi-arrow-down {
+      transform: translate3d(0, 3px, 0);
+    }
+  }
+
+  /* ── 02. Editorial Underline Links (Section 07) ───────────────────────── */
+  .mi-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    transition: color 0.24s var(--ease-standard);
+  }
+
+  .mi-link-label {
+    position: relative;
+    display: inline-block;
+  }
+
+  .mi-link-label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.34s var(--ease-page-transition);
+  }
+
+  .mi-link[data-animated-link="center-expand"] .mi-link-label::after {
+    transform-origin: center center;
+  }
+
+  .mi-link--persistent .mi-link-label::after {
+    transform: scaleX(1);
+    opacity: 0.35;
+  }
+
+  .mi-link--active .mi-link-label::after,
+  .mi-link:hover .mi-link-label::after,
+  .mi-link:focus-visible .mi-link-label::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* ── 03. Copy Button & Motion Preference Pill ─────────────────────────── */
+  .mi-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.22s var(--ease-standard),
+      background-color 0.22s var(--ease-standard),
+      color 0.22s var(--ease-standard),
+      transform 0.12s var(--ease-standard);
+  }
+
+  .mi-copy-btn:active {
+    transform: scale(0.975);
+  }
+
+  .mi-copy-btn[data-copy-status="copied"] {
+    border-color: #36b37e;
+    color: #36b37e;
+  }
+
+  .mi-motion-toggle,
+  .mi-cmd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      border-color 0.22s var(--ease-standard),
+      background-color 0.22s var(--ease-standard),
+      color 0.22s var(--ease-standard),
+      transform 0.12s var(--ease-standard);
+  }
+
+  .mi-motion-toggle[data-tone="light"],
+  .mi-cmd-trigger[data-tone="light"] {
+    border-color: rgba(28, 29, 32, 0.18);
+    background: var(--color-white);
+    color: var(--color-charcoal);
+  }
+
+  .mi-motion-toggle:hover,
+  .mi-motion-toggle:focus-visible,
+  .mi-cmd-trigger:hover,
+  .mi-cmd-trigger:focus-visible {
+    border-color: var(--color-electric-blue);
+    background: var(--color-electric-blue);
+    color: var(--color-white);
+  }
+
+  .mi-motion-toggle:active,
+  .mi-cmd-trigger:active {
+    transform: scale(0.975);
+  }
+
+  .mi-motion-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background-color: #36b37e;
+  }
+
+  .mi-motion-dot[data-reduced="true"] {
+    background-color: #999d9e;
+  }
+
+  .mi-cmd-kbd {
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+    opacity: 0.65;
+    font-family: var(--font-sans-stack);
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+
+  /* ── 04. Toast Notification Viewport (Section 13) ─────────────────────── */
+  .mi-toast-viewport {
+    position: fixed;
+    left: max(1rem, env(safe-area-inset-left));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: var(--z-modal);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: min(23rem, calc(100vw - 2rem));
+    pointer-events: none;
+  }
+
+  .mi-toast {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 0.9rem 0.85rem 1.05rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #1c1d20;
+    color: #ffffff;
+    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.55);
+    pointer-events: auto;
+    animation: mi-toast-in 0.22s var(--ease-standard) both;
+  }
+
+  @keyframes mi-toast-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .mi-toast-rail {
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    bottom: 0.65rem;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: var(--color-electric-blue);
+  }
+
+  .mi-toast[data-toast-kind="success"] .mi-toast-rail {
+    background-color: #36b37e;
+  }
+
+  .mi-toast[data-toast-kind="error"] .mi-toast-rail {
+    background-color: #e5534b;
+  }
+
+  .mi-toast[data-toast-kind="warning"] .mi-toast-rail {
+    background-color: #e5a93b;
+  }
+
+  .mi-toast-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .mi-toast-title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #ffffff;
+  }
+
+  .mi-toast-desc {
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.72);
+    overflow-wrap: anywhere;
+  }
+
+  .mi-toast-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #8ea0ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .mi-toast-dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border-radius: 9999px;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.68);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mi-toast-dismiss:hover,
+  .mi-toast-dismiss:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  /* ── 05. Quick Navigation Command Palette (Sections 25–26 & Phase 9.3) ── */
+  .mi-cmd-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(clamp(2.5rem, 10dvh, 7rem), var(--safe-top)) max(1rem, var(--safe-right))
+      max(1.25rem, var(--safe-bottom)) max(1rem, var(--safe-left));
+    background: rgba(12, 13, 16, 0.64);
+    backdrop-filter: blur(8px);
+  }
+
+  .mi-cmd-dialog {
+    width: min(38rem, 100%);
+    max-height: min(76dvh, 36rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #1c1d20;
+    color: #ffffff;
+    box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.7);
+    animation: mi-toast-in 0.18s var(--ease-standard) both;
+  }
+
+  .mi-cmd-search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 0.9rem 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .mi-cmd-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    /* >= 16px prevents iOS Safari automatic focus zoom */
+    font-size: 1rem;
+    line-height: 1.4;
+    outline: none;
+  }
+
+  .mi-cmd-input::placeholder {
+    /* ~5.8:1 contrast against #1C1D20 (WCAG 2.2 AA >= 4.5:1) */
+    color: rgba(255, 255, 255, 0.54);
+  }
+
+  .mi-cmd-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+  }
+
+  .mi-cmd-close:hover,
+  .mi-cmd-close:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .mi-cmd-results {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0.6rem;
+  }
+
+  .mi-cmd-group + .mi-cmd-group {
+    margin-top: 0.65rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mi-cmd-group-label {
+    margin: 0 0 0.35rem;
+    padding-inline: 0.65rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .mi-cmd-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ease-standard);
+  }
+
+  .mi-cmd-option[data-active="true"] {
+    background: rgba(69, 92, 233, 0.24);
+  }
+
+  .mi-cmd-option-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .mi-cmd-option-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .mi-cmd-current-badge {
+    padding: 0.1rem 0.4rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .mi-cmd-option-desc {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.62);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mi-cmd-option-icon {
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .mi-cmd-option[data-active="true"] .mi-cmd-option-icon {
+    color: #ffffff;
+  }
+
+  @media (forced-colors: active) {
+    .mi-toast {
+      border: 2px solid CanvasText;
+    }
+
+    .mi-cmd-option[data-active="true"] {
+      background-color: Highlight;
+      color: HighlightText;
+      outline: 2px solid Highlight;
+      forced-color-adjust: none;
+    }
+
+    .mi-cmd-option[data-active="true"] * {
+      color: HighlightText;
+    }
+
+    .mi-cmd-option[data-active="true"] .mi-cmd-current-badge {
+      border: 1px solid HighlightText;
+      background: transparent;
+    }
+
+    .mi-motion-toggle[aria-pressed="true"] {
+      background-color: Highlight;
+      color: HighlightText;
+      border: 2px solid Highlight;
+      forced-color-adjust: none;
+    }
+  }
+
+  .mi-cmd-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2.25rem 1rem;
+    text-align: center;
+  }
+
+  .mi-cmd-reset {
+    padding: 0.4rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .mi-cmd-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.65rem 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.64);
+  }
+
+  /* ── 06. Brand Signature Easter Egg Flourish (Section 23) ─────────────── */
+  .mi-signature-flourish {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.25rem;
+  }
+
+  .mi-signature-path {
+    stroke-dasharray: 42;
+    stroke-dashoffset: 42;
+    animation: mi-signature-draw 0.85s var(--ease-page-transition) forwards;
+  }
+
+  @keyframes mi-signature-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ── 07. Footer Utility Strip for Motion & Quick Jump ─────────────────── */
+  .gf-utility-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  /* Mobile bottom-sheet presentation for Command Palette on narrow phones (< 640px) */
+  @media (max-width: 39.99rem) {
+    .mi-cmd-backdrop {
+      align-items: flex-end;
+      padding: max(0.75rem, var(--safe-top)) 0 0;
+    }
+
+    .mi-cmd-dialog {
+      width: 100%;
+      max-height: 84dvh;
+      border-radius: 1.25rem 1.25rem 0 0;
+      border-inline: 0;
+      border-bottom: 0;
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .mi-cmd-option {
+      min-height: 3rem;
+      padding: 0.7rem 0.85rem;
+    }
+  }
+
+  /* Short phone landscape safety for Command Palette */
+  @media (max-height: 31.25rem) {
+    .mi-cmd-backdrop {
+      align-items: center;
+      padding: max(0.5rem, var(--safe-top)) max(1rem, var(--safe-right))
+        max(0.5rem, var(--safe-bottom)) max(1rem, var(--safe-left));
+    }
+
+    .mi-cmd-dialog {
+      max-height: 88dvh;
+      border-radius: 0.9rem;
+    }
+  }
+
+  /* Comfortable >= 44px touch targets on touch/coarse-pointer devices */
+  @media (pointer: coarse) {
+    .mi-copy-btn,
+    .mi-motion-toggle,
+    .mi-cmd-trigger,
+    .mi-cmd-reset {
+      min-height: var(--touch-target-min);
+    }
+
+    .mi-toast-dismiss {
+      min-width: var(--touch-target-min);
+      min-height: var(--touch-target-min);
+    }
+
+    .mi-cmd-kbd,
+    .mi-cmd-footer {
+      display: none;
+    }
+  }
+}
+
+/* Honor BOTH OS reduced motion AND user-selected reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .mi-arrow-swap-primary,
+  .mi-arrow-swap-clone,
+  .mi-arrow-slide,
+  .mi-arrow-down,
+  .mi-arrow-accordion,
+  .mi-link-label::after,
+  .mi-toast,
+  .mi-cmd-dialog,
+  .mi-signature-path {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+html[data-motion-preference="reduced"] .mi-arrow-swap-primary,
+html[data-motion-preference="reduced"] .mi-arrow-swap-clone,
+html[data-motion-preference="reduced"] .mi-arrow-slide,
+html[data-motion-preference="reduced"] .mi-arrow-down,
+html[data-motion-preference="reduced"] .mi-link-label::after,
+html[data-motion-preference="reduced"] .mi-toast,
+html[data-motion-preference="reduced"] .mi-cmd-dialog,
+html[data-motion-preference="reduced"] .distortion-image-webgl-layer,
+html[data-motion-preference="reduced"] .project-preview-shader-layer {
+  transition: none !important;
+  animation: none !important;
+}

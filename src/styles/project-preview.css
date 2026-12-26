@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Floating Project Preview Portal Overlay (Prompt 15)
+   - Mounted into document.body via React portal so transformed ancestors never
+     skew fixed viewport coordinates alongside Lenis smooth scrolling.
+   - Strictly pointer-events: none & aria-hidden="true" at z-index: var(--z-preview) (20)
+     so the Electric Blue "View" cursor (z-cursor: 60) floats cleanly above it.
+   ========================================================================== */
+
+@layer components {
+  .project-preview-portal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-preview);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .project-preview-center {
+    transform: translate(-50%, -50%);
+  }
+
+  .project-preview-window {
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    background-color: var(--color-charcoal);
+    box-shadow: 0 24px 48px -22px rgba(16, 17, 19, 0.32);
+  }
+
+  .project-preview-reel {
+    width: 100%;
+    height: 100%;
+  }
+
+  .project-preview-slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    color: var(--color-white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-portal {
+    display: none !important;
+  }
+}

@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Work Page Category Filter Pills & Circular View Switcher (Prompt 16)
+   - Semantic @layer components colors so active Charcoal & reduced-motion
+     Electric Blue hover states never lose cascade specificity to Tailwind utilities.
+   ========================================================================== */
+
+@layer components {
+  .work-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  /* Narrow phones (< 576px): sleek horizontal pill strip keeps filters unclipped and pulls project cards above the fold */
+  @media (max-width: 35.99rem) {
+    .work-filter-group {
+      flex-wrap: nowrap;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      gap: 0.5rem;
+      padding-block: 0.25rem;
+      padding-right: 1.75rem;
+      mask-image: linear-gradient(to right, black 0%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, black 0%, black 90%, transparent 100%);
+    }
+
+    .work-filter-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .work-filter-pill {
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      min-height: var(--touch-target-min);
+      padding-block: 0.5rem;
+      padding-inline: 1rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .work-filter-group {
+      gap: 0.75rem;
+    }
+  }
+
+  /* Pill-Shaped Editorial Category Filter Button */
+  .work-filter-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding-block: 0.5rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-border-light-raw);
+    font-family: var(--font-sans-stack);
+    font-size: 0.875rem;
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--duration-normal) var(--ease-standard),
+      color var(--duration-normal) var(--ease-standard),
+      border-color var(--duration-normal) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  @media (min-width: 48rem) {
+    .work-filter-pill {
+      min-height: 3.75rem;
+      padding-inline: 1.625rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .work-filter-pill {
+      min-height: 4.125rem;
+      padding-inline: 2rem;
+      font-size: 1rem;
+    }
+  }
+
+  .work-filter-pill:active {
+    transform: scale(0.975);
+  }
+
+  .work-filter-pill:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 3px;
+  }
+
+  /* Active Charcoal State — stays clearly distinct and legible even on hover */
+  .work-filter-pill[data-active="true"] {
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    border-color: var(--color-charcoal);
+  }
+
+  /* Curved Electric Blue Fill Dome for Inactive Filter Pills */
+  .work-filter-pill-fill {
+    position: absolute;
+    left: -18%;
+    top: -45%;
+    width: 136%;
+    height: 190%;
+    border-radius: 50%;
+    background-color: var(--color-electric-blue);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate3d(0, 108%, 0);
+    transition: transform 0.48s var(--ease-page-transition);
+  }
+
+  .work-filter-pill[data-active="true"] .work-filter-pill-fill {
+    display: none;
+  }
+
+  .work-filter-pill[data-curved-fill="gsap"] .work-filter-pill-fill {
+    transform: translate3d(0, 108%, 0);
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-filter-pill[data-active="false"]:not([data-curved-fill="reduced"]):hover,
+    .work-filter-pill[data-active="false"]:not([data-curved-fill="reduced"]):focus-visible {
+      color: var(--color-white);
+      border-color: transparent;
+    }
+
+    .work-filter-pill[data-active="false"]:not([data-curved-fill="gsap"]):not(
+        [data-curved-fill="reduced"]
+      ):hover
+      .work-filter-pill-fill,
+    .work-filter-pill[data-active="false"]:not([data-curved-fill="gsap"]):not(
+        [data-curved-fill="reduced"]
+      ):focus-visible
+      .work-filter-pill-fill {
+      transform: translate3d(0, 0%, 0);
+    }
+  }
+
+  .work-filter-pill[data-active="false"][data-curved-fill="reduced"]:hover,
+  .work-filter-pill[data-active="false"][data-curved-fill="reduced"]:focus-visible {
+    background-color: var(--color-electric-blue);
+    color: var(--color-white);
+    border-color: transparent;
+  }
+
+  .work-filter-pill[data-curved-fill="reduced"] .work-filter-pill-fill {
+    display: none;
+  }
+
+  .work-filter-count {
+    font-size: 0.7em;
+    font-weight: 450;
+    line-height: 1;
+    margin-left: 0.28rem;
+    transform: translateY(-0.44em);
+    opacity: 0.68;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Circular List / Grid View Switcher (Tablet & Desktop >= 768px) */
+  .work-view-switcher {
+    display: none;
+    align-items: center;
+    gap: 0.625rem;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .work-view-switcher {
+      display: inline-flex;
+    }
+  }
+
+  .work-view-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.625rem;
+    height: 3.625rem;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-border-light-raw);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--duration-normal) var(--ease-standard),
+      color var(--duration-normal) var(--ease-standard),
+      border-color var(--duration-normal) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  @media (min-width: 64rem) {
+    .work-view-btn {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+
+  .work-view-btn:active {
+    transform: scale(0.96);
+  }
+
+  .work-view-btn:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 3px;
+  }
+
+  .work-view-btn[data-active="true"] {
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    border-color: var(--color-charcoal);
+  }
+
+  .work-view-btn-fill {
+    position: absolute;
+    left: -25%;
+    top: -25%;
+    width: 150%;
+    height: 150%;
+    border-radius: 50%;
+    background-color: var(--color-electric-blue);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate3d(0, 106%, 0);
+    transition: transform 0.48s var(--ease-page-transition);
+  }
+
+  .work-view-btn[data-active="true"] .work-view-btn-fill {
+    display: none;
+  }
+
+  .work-view-btn[data-curved-fill="gsap"] .work-view-btn-fill {
+    transform: translate3d(0, 106%, 0);
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-view-btn[data-active="false"]:not([data-curved-fill="reduced"]):hover,
+    .work-view-btn[data-active="false"]:not([data-curved-fill="reduced"]):focus-visible {
+      color: var(--color-white);
+      border-color: transparent;
+    }
+
+    .work-view-btn[data-active="false"]:not([data-curved-fill="gsap"]):not(
+        [data-curved-fill="reduced"]
+      ):hover
+      .work-view-btn-fill,
+    .work-view-btn[data-active="false"]:not([data-curved-fill="gsap"]):not(
+        [data-curved-fill="reduced"]
+      ):focus-visible
+      .work-view-btn-fill {
+      transform: translate3d(0, 0%, 0);
+    }
+  }
+
+  .work-view-btn[data-active="false"][data-curved-fill="reduced"]:hover,
+  .work-view-btn[data-active="false"][data-curved-fill="reduced"]:focus-visible {
+    background-color: var(--color-electric-blue);
+    color: var(--color-white);
+    border-color: transparent;
+  }
+
+  .work-view-btn[data-curved-fill="reduced"] .work-view-btn-fill {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .work-filter-pill,
+  .work-view-btn {
+    transition: none;
+  }
+
+  .work-filter-pill[data-active="true"],
+  .work-view-btn[data-active="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+    border: 2px solid Highlight;
+    forced-color-adjust: none;
+  }
+
+  .work-filter-pill[data-active="true"] .work-filter-count {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-filter-pill[data-active="false"]:hover,
+  .work-filter-pill[data-active="false"]:focus-visible,
+  .work-view-btn[data-active="false"]:hover,
+  .work-view-btn[data-active="false"]:focus-visible {
+    background-color: var(--color-electric-blue);
+    color: var(--color-white);
+    border-color: transparent;
+  }
+
+  .work-filter-pill-fill,
+  .work-view-btn-fill {
+    display: none !important;
+  }
+}

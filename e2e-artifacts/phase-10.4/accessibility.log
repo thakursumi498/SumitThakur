@@ -1,0 +1,54 @@
+
+> sumit-thakur-portfolio@0.1.0 test:a11y
+> node scripts/run-axe-audit.mjs
+
+
+Running Deque axe-core 4.14.1 WCAG 2.0/2.1/2.2 A+AA audit
+Base URL: http://127.0.0.1:3002
+Browser:  /private/tmp/portfolio-playwright-browsers/chromium-1260/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+
+1. Full-Route WCAG 2.2 AA Scans (1440x900)
+  PASS  Home (/) (29 rules passed, 2 manual-review items)
+  PASS  Work Archive (/work) (26 rules passed, 2 manual-review items)
+  PASS  Case Study (StaffSphere) (/work/staffsphere) (30 rules passed, 2 manual-review items)
+  PASS  About (/about) (29 rules passed, 2 manual-review items)
+  PASS  Experience (/experience) (25 rules passed, 1 manual-review items)
+  PASS  Skills (/skills) (26 rules passed, 2 manual-review items)
+  PASS  Services (/services) (27 rules passed, 2 manual-review items)
+  PASS  Contact (/contact) (30 rules passed, 1 manual-review items)
+  PASS  Resume (/resume) (29 rules passed, 2 manual-review items)
+  PASS  Playground (/playground) (30 rules passed, 2 manual-review items)
+  PASS  Privacy Policy (/privacy) (28 rules passed, 1 manual-review items)
+  PASS  Not Found (404) (/does-not-exist-404) (24 rules passed, 1 manual-review items)
+
+2. Interactive Component State Scans
+  PASS  State: Navigation Drawer Open (/work) (25 rules passed, 0 manual-review items)
+  PASS  State: Command Palette Open (Results) (25 rules passed, 0 manual-review items)
+  PASS  State: Command Palette Open (Empty State) (23 rules passed, 0 manual-review items)
+  PASS  Contact Job Opportunity empty submit focused "contact-name" (field 01 DOM order)
+  PASS  Contact Job Opportunity partial submit focused "contact-company" (field 03 DOM order)
+  PASS  State: Contact Validation Errors (Job Opportunity) (30 rules passed, 1 manual-review items)
+  PASS  State: Services & FAQ Accordions Expanded (27 rules passed, 2 manual-review items)
+  PASS  State: Work Filter Selected + Grid View (27 rules passed, 2 manual-review items)
+  PASS  State: Resume Recruiter Mode (28 rules passed, 2 manual-review items)
+
+3. WCAG 2.2 SC 1.4.12 Text Spacing Check (1280x800)
+  PASS  SC 1.4.12 Text Spacing on / (overflow: 0px)
+  PASS  SC 1.4.12 Text Spacing (/) (29 rules passed, 2 manual-review items)
+  PASS  SC 1.4.12 Text Spacing on /work (overflow: 0px)
+  PASS  SC 1.4.12 Text Spacing (/work) (26 rules passed, 2 manual-review items)
+  PASS  SC 1.4.12 Text Spacing on /services (overflow: 0px)
+  PASS  SC 1.4.12 Text Spacing (/services) (27 rules passed, 2 manual-review items)
+  PASS  SC 1.4.12 Text Spacing on /contact (overflow: 0px)
+  PASS  SC 1.4.12 Text Spacing (/contact) (30 rules passed, 1 manual-review items)
+  PASS  SC 1.4.12 Text Spacing on /resume (overflow: 0px)
+  PASS  SC 1.4.12 Text Spacing (/resume) (29 rules passed, 2 manual-review items)
+
+4. Reduced Motion & Forced Colors Scans
+  PASS  Reduced Motion (/) (30 rules passed, 2 manual-review items)
+  PASS  Reduced Motion (/playground) (30 rules passed, 2 manual-review items)
+  PASS  Forced Colors Dark (/work) (26 rules passed, 2 manual-review items)
+  PASS  Forced Colors Dark (/contact) (30 rules passed, 1 manual-review items)
+  PASS  Forced Colors Dark (/resume) (29 rules passed, 1 manual-review items)
+
+Summary: 29 axe-core scans completed, 0 rule violations, 0 custom assertion failures.

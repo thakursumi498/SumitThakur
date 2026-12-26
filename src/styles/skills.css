@@ -1,0 +1,1538 @@
+/* ==========================================================================
+   Skills & Technologies Experience (Prompt 26 — Phase 6)
+   - Palette: Charcoal #1C1D20, Pure White #FFFFFF, Off-White #F1F1F1,
+     Neutral Grey #999D9E, Electric Blue #455CE9 (selective accents only).
+   - Zero gradients, zero glassmorphism, zero fake proficiency bars.
+   - Wrapped in @layer components for clean Tailwind CSS v4 override order.
+   ========================================================================== */
+
+@layer components {
+  .sk-page {
+    position: relative;
+    z-index: var(--z-base);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-eyebrow {
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-eyebrow--dark {
+    color: var(--color-muted-light-text);
+  }
+
+  .sk-section-heading {
+    display: flow-root;
+    margin-top: clamp(0.85rem, 1.8vw, 1.25rem);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.85rem, 6.8vw, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.036em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  .sk-section-supporting {
+    margin-top: clamp(1rem, 2vw, 1.4rem);
+    font-size: clamp(0.95rem, 1.15vw, 1.1875rem);
+    line-height: 1.65;
+    color: var(--color-muted-dark-text);
+    max-width: 50ch;
+    text-wrap: pretty;
+  }
+
+  /* ── 01. Technology Icon System ──────────────────────────────────────── */
+  .sk-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-charcoal);
+    transition:
+      transform 0.35s var(--ease-standard),
+      color 0.35s var(--ease-standard),
+      border-color 0.35s var(--ease-standard);
+  }
+
+  .sk-icon[data-surface="dark"] {
+    color: #e8eaef;
+  }
+
+  .sk-icon[data-color-mode="brand"] {
+    color: var(--sk-brand, var(--color-charcoal));
+  }
+
+  .sk-icon[data-surface="dark"][data-color-mode="brand"] {
+    color: var(--sk-brand, var(--color-white));
+  }
+
+  .sk-icon--sm {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .sk-icon--md {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .sk-icon--lg {
+    width: 2.85rem;
+    height: 2.85rem;
+  }
+
+  .sk-icon-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .sk-icon--monogram {
+    border: 1px solid rgba(28, 29, 32, 0.18);
+    border-radius: 6px;
+    font-family: var(--font-sans-stack);
+    font-weight: 550;
+    letter-spacing: 0.04em;
+  }
+
+  .sk-icon--monogram[data-surface="dark"] {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #f1f3f7;
+  }
+
+  .sk-icon--sm.sk-icon--monogram {
+    font-size: 0.6875rem;
+  }
+
+  .sk-icon--md.sk-icon--monogram {
+    font-size: 0.8125rem;
+  }
+
+  .sk-icon--lg.sk-icon--monogram {
+    font-size: 0.9375rem;
+  }
+
+  /* ── 02. Skills Hero ─────────────────────────────────────────────────── */
+  .sk-hero {
+    padding-top: clamp(6.75rem, 16vw, 9.25rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  @media (min-width: 48rem) {
+    .sk-hero {
+      padding-top: clamp(8.5rem, 13vw, 11rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sk-hero {
+      padding-top: clamp(11rem, 14.5vw, 14.5rem);
+    }
+  }
+
+  .sk-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .sk-hero-count {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-hero-heading {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.35rem, 9.4vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    max-width: 72rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .sk-hero-heading {
+      font-size: clamp(3.25rem, 7.2vw, 6.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.044em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sk-hero-heading {
+      font-size: clamp(4rem, 7.8vw, 9rem);
+      line-height: 0.99;
+      letter-spacing: -0.048em;
+    }
+  }
+
+  .sk-hero-lower {
+    margin-top: clamp(2.25rem, 5vw, 4.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .sk-hero-lower {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .sk-hero-arrow {
+    color: var(--color-charcoal);
+    opacity: 0.72;
+  }
+
+  .sk-hero-supporting {
+    font-size: clamp(1rem, 1.3vw, 1.3125rem);
+    line-height: 1.62;
+    color: var(--color-muted-dark-text);
+    max-width: 48ch;
+    text-wrap: pretty;
+  }
+
+  .sk-hero-divider {
+    margin-top: clamp(2.75rem, 5.5vw, 5rem);
+    width: 100%;
+    height: 1px;
+    background-color: rgba(28, 29, 32, 0.16);
+  }
+
+  /* ── 03. Featured Technology Stack ───────────────────────────────────── */
+  .sk-featured-section {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-featured-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.25rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .sk-featured-grid {
+      grid-template-columns: minmax(17rem, 0.36fr) minmax(0, 0.64fr);
+      column-gap: clamp(3rem, 5vw, 5.5rem);
+    }
+  }
+
+  .sk-featured-tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 26rem) {
+    .sk-featured-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .sk-featured-tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .sk-featured-tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .sk-featured-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 9.75rem;
+    padding: 1.25rem;
+    background-color: var(--color-off-white);
+    border: 1px solid rgba(28, 29, 32, 0.1);
+    color: var(--color-charcoal);
+    text-align: left;
+    transition:
+      background-color 0.35s var(--ease-standard),
+      border-color 0.35s var(--ease-standard),
+      color 0.35s var(--ease-standard);
+  }
+
+  .sk-featured-tile--interactive {
+    cursor: pointer;
+  }
+
+  .sk-featured-tile-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sk-tile-arrow {
+    color: var(--color-muted-dark-text);
+    transition:
+      transform 0.35s var(--ease-standard),
+      color 0.35s var(--ease-standard);
+  }
+
+  .sk-featured-tile-body {
+    margin-top: 1.35rem;
+  }
+
+  .sk-featured-tile-name {
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .sk-featured-tile-meta {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-muted-dark-text);
+    transition: color 0.35s var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sk-featured-tile--interactive:hover,
+    .sk-featured-tile--interactive:focus-visible {
+      background-color: var(--color-charcoal);
+      border-color: var(--color-charcoal);
+      color: var(--color-white);
+    }
+
+    .sk-featured-tile--interactive:hover .sk-icon,
+    .sk-featured-tile--interactive:focus-visible .sk-icon {
+      transform: translateY(-4px) scale(1.08);
+      color: var(--sk-brand-dark, var(--color-white));
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .sk-featured-tile--interactive:hover .sk-featured-tile-meta,
+    .sk-featured-tile--interactive:focus-visible .sk-featured-tile-meta {
+      color: var(--color-muted-light-text);
+    }
+
+    .sk-featured-tile--interactive:hover .sk-tile-arrow,
+    .sk-featured-tile--interactive:focus-visible .sk-tile-arrow {
+      transform: translate(3px, -3px);
+      color: var(--color-white);
+    }
+  }
+
+  /* ── 04. Interactive Technology Explorer ─────────────────────────────── */
+  .sk-explorer-section {
+    padding-block: clamp(4rem, 8vw, 8.5rem);
+    border-top: 1px solid rgba(28, 29, 32, 0.1);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-explorer-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+  }
+
+  @media (min-width: 64rem) {
+    .sk-explorer-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .sk-explorer-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sk-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .sk-filter-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-height: 2.85rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(28, 29, 32, 0.2);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    font-size: 0.9375rem;
+    font-weight: 450;
+    cursor: pointer;
+    transition:
+      background-color 0.28s var(--ease-standard),
+      border-color 0.28s var(--ease-standard),
+      color 0.28s var(--ease-standard);
+  }
+
+  @media (min-width: 48rem) {
+    .sk-filter-pill {
+      min-height: 3.25rem;
+      padding: 0.7rem 1.4rem;
+    }
+  }
+
+  .sk-filter-pill:hover,
+  .sk-filter-pill:focus-visible {
+    border-color: var(--color-electric-blue);
+    background-color: var(--color-electric-blue);
+    color: var(--color-white);
+  }
+
+  .sk-filter-pill[data-active="true"] {
+    background-color: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    color: var(--color-white);
+  }
+
+  .sk-filter-count {
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+  }
+
+  .sk-toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .sk-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 16rem;
+    max-width: 30rem;
+    min-height: 3.25rem;
+    border: 1px solid rgba(28, 29, 32, 0.22);
+    background-color: var(--color-white);
+    padding-inline: 1rem 0.5rem;
+    transition: border-color 0.25s var(--ease-standard);
+  }
+
+  .sk-search-wrap:focus-within {
+    border-color: var(--color-electric-blue);
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 2px;
+  }
+
+  .sk-search-icon {
+    color: var(--color-muted-dark-text);
+    margin-right: 0.65rem;
+  }
+
+  .sk-search-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    padding-block: 0.65rem;
+    /* >= 16px prevents iOS Safari automatic focus zoom */
+    font-size: 1rem;
+    color: var(--color-charcoal);
+    outline: none;
+  }
+
+  .sk-search-input::placeholder {
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-search-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .sk-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+    border: 0;
+    background: transparent;
+    color: var(--color-muted-dark-text);
+    cursor: pointer;
+    border-radius: var(--radius-full);
+  }
+
+  .sk-search-clear:hover,
+  .sk-search-clear:focus-visible {
+    color: var(--color-charcoal);
+    background-color: var(--color-off-white);
+  }
+
+  .sk-view-switcher-wrap {
+    flex-shrink: 0;
+  }
+
+  /* Usage filter & result count row */
+  .sk-explorer-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-border-light);
+    margin-bottom: 2rem;
+  }
+
+  .sk-usage-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .sk-usage-chip {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(28, 29, 32, 0.14);
+    background-color: transparent;
+    color: var(--color-muted-dark-text);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition:
+      border-color 0.25s var(--ease-standard),
+      color 0.25s var(--ease-standard),
+      background-color 0.25s var(--ease-standard);
+  }
+
+  .sk-usage-chip:hover,
+  .sk-usage-chip:focus-visible {
+    border-color: var(--color-charcoal);
+    color: var(--color-charcoal);
+  }
+
+  .sk-usage-chip[data-active="true"] {
+    background-color: var(--color-off-white);
+    border-color: var(--color-charcoal);
+    color: var(--color-charcoal);
+    font-weight: 500;
+  }
+
+  .sk-result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .sk-result-count {
+    font-size: 0.875rem;
+    color: var(--color-muted-dark-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sk-result-count strong {
+    color: var(--color-charcoal);
+    font-weight: 500;
+  }
+
+  .sk-reset-link {
+    background: transparent;
+    border: 0;
+    padding: 0.25rem 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-accent-text-light);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  /* ── 05. Technology Grid & Card ──────────────────────────────────────── */
+  .sk-tech-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 24rem) {
+    .sk-tech-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .sk-tech-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .sk-tech-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .sk-tech-grid-item {
+    min-width: 0;
+  }
+
+  .sk-tech-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 10.5rem;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+    background-color: var(--color-off-white);
+    border: 1px solid rgba(28, 29, 32, 0.1);
+    color: var(--color-charcoal);
+    text-align: left;
+    transition:
+      background-color 0.38s var(--ease-standard),
+      border-color 0.38s var(--ease-standard),
+      color 0.38s var(--ease-standard);
+  }
+
+  .sk-tech-card--interactive {
+    cursor: pointer;
+  }
+
+  .sk-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sk-card-arrow {
+    color: var(--color-muted-dark-text);
+    transition:
+      transform 0.35s var(--ease-standard),
+      color 0.35s var(--ease-standard);
+  }
+
+  .sk-card-main {
+    margin-top: 1.25rem;
+  }
+
+  .sk-card-name {
+    font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  .sk-card-cat {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted-dark-text);
+    transition: color 0.35s var(--ease-standard);
+  }
+
+  .sk-card-bottom {
+    margin-top: 1.1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(28, 29, 32, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--color-muted-dark-text);
+    transition:
+      border-color 0.35s var(--ease-standard),
+      color 0.35s var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sk-tech-card--interactive:hover,
+    .sk-tech-card--interactive:focus-visible {
+      background-color: var(--color-charcoal);
+      border-color: var(--color-charcoal);
+      color: var(--color-white);
+    }
+
+    .sk-tech-card--interactive:hover .sk-icon,
+    .sk-tech-card--interactive:focus-visible .sk-icon {
+      transform: translateY(-4px) scale(1.08);
+      color: var(--sk-brand-dark, var(--color-white));
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .sk-tech-card--interactive:hover .sk-card-cat,
+    .sk-tech-card--interactive:focus-visible .sk-card-cat,
+    .sk-tech-card--interactive:hover .sk-card-bottom,
+    .sk-tech-card--interactive:focus-visible .sk-card-bottom {
+      color: var(--color-muted-light-text);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .sk-tech-card--interactive:hover .sk-card-arrow,
+    .sk-tech-card--interactive:focus-visible .sk-card-arrow {
+      transform: translate(4px, -4px);
+      color: var(--color-white);
+    }
+  }
+
+  /* ── 06. Editorial Technology List ───────────────────────────────────── */
+  .sk-tech-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .sk-tech-list-item {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .sk-tech-row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-block: clamp(1.15rem, 2.2vw, 1.75rem);
+    background: transparent;
+    border: 0;
+    text-align: left;
+    color: var(--color-charcoal);
+  }
+
+  @media (min-width: 48rem) {
+    .sk-tech-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+  }
+
+  .sk-tech-row--interactive {
+    cursor: pointer;
+  }
+
+  .sk-list-left {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2vw, 1.5rem);
+    min-width: 0;
+  }
+
+  .sk-list-name {
+    font-size: clamp(1.375rem, 2.6vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 450;
+    transition: transform 0.35s var(--ease-standard);
+  }
+
+  .sk-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-list-usage {
+    color: var(--color-charcoal);
+    font-weight: 450;
+  }
+
+  .sk-list-arrow {
+    color: var(--color-charcoal);
+    transition: transform 0.35s var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sk-tech-row--interactive:hover .sk-list-name {
+      transform: translateX(0.5rem);
+    }
+
+    .sk-tech-row--interactive:hover .sk-icon {
+      transform: scale(1.08);
+      color: var(--sk-brand, var(--color-charcoal));
+    }
+
+    .sk-tech-row--interactive:hover .sk-list-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  /* Empty Search State */
+  .sk-empty-state {
+    padding: clamp(3rem, 7vw, 5.5rem) 1.5rem;
+    text-align: center;
+    border: 1px dashed rgba(28, 29, 32, 0.22);
+    background-color: var(--color-off-white);
+  }
+
+  .sk-empty-title {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 450;
+    color: var(--color-charcoal);
+  }
+
+  .sk-empty-desc {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-empty-reset-btn {
+    margin-top: 1.5rem;
+    min-height: 2.85rem;
+    padding: 0.65rem 1.5rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-charcoal);
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease-standard),
+      border-color 0.25s var(--ease-standard);
+  }
+
+  .sk-empty-reset-btn:hover,
+  .sk-empty-reset-btn:focus-visible {
+    background-color: var(--color-electric-blue);
+    border-color: var(--color-electric-blue);
+  }
+
+  /* ── 07. Native <dialog> Right-Side Technology Details Drawer ────────── */
+  .sk-drawer-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    z-index: var(--z-modal);
+  }
+
+  .sk-drawer-dialog::backdrop {
+    background-color: rgba(16, 17, 19, 0.58);
+  }
+
+  .sk-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 34rem;
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: -16px 0 48px rgba(0, 0, 0, 0.16);
+  }
+
+  .sk-drawer-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border-light);
+    padding: max(1.35rem, env(safe-area-inset-top)) clamp(1.25rem, 3vw, 2.25rem) 1.35rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .sk-drawer-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .sk-drawer-title {
+    margin-top: 0.2rem;
+    font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+  }
+
+  .sk-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(28, 29, 32, 0.18);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color 0.25s var(--ease-standard),
+      border-color 0.25s var(--ease-standard),
+      color 0.25s var(--ease-standard);
+  }
+
+  .sk-drawer-close:hover,
+  .sk-drawer-close:focus-visible {
+    background-color: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    color: var(--color-white);
+  }
+
+  .sk-drawer-body {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .sk-drawer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .sk-drawer-badge {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    padding: 0.32rem 0.75rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-drawer-badge--accent {
+    background-color: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    color: var(--color-white);
+  }
+
+  .sk-drawer-desc {
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    color: var(--color-charcoal);
+  }
+
+  .sk-drawer-section {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .sk-drawer-context {
+    margin-top: 0.65rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-drawer-project-list,
+  .sk-drawer-meta-list {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .sk-drawer-project-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.95rem 1.05rem;
+    border: 1px solid var(--color-border-light);
+    background-color: var(--color-off-white);
+    transition: border-color 0.25s var(--ease-standard);
+  }
+
+  .sk-drawer-project-link:hover,
+  .sk-drawer-project-link:focus-visible {
+    border-color: var(--color-electric-blue);
+  }
+
+  .sk-drawer-project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .sk-drawer-project-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .sk-drawer-project-cat {
+    font-size: 0.78rem;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-drawer-project-usage {
+    margin-top: 0.2rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-charcoal);
+  }
+
+  .sk-drawer-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    color: var(--color-charcoal);
+  }
+
+  .sk-drawer-cred-text {
+    font-size: 0.9375rem;
+    color: var(--color-charcoal);
+  }
+
+  .sk-drawer-peers {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sk-drawer-peer-btn {
+    min-height: 2.35rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(28, 29, 32, 0.2);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease-standard),
+      border-color 0.25s var(--ease-standard),
+      color 0.25s var(--ease-standard);
+  }
+
+  .sk-drawer-peer-btn:hover,
+  .sk-drawer-peer-btn:focus-visible {
+    background-color: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    color: var(--color-white);
+  }
+
+  .sk-drawer-footer {
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+  }
+
+  .sk-drawer-ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  /* ── 08. Dark Engineering Capabilities Section ───────────────────────── */
+  .sk-capabilities-section {
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    padding-block: clamp(5rem, 10vw, 11rem);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-capabilities-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 3.5rem;
+    align-items: end;
+    margin-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .sk-capabilities-header {
+      grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr);
+    }
+  }
+
+  .sk-capabilities-heading {
+    display: flow-root;
+    margin-top: 0.9rem;
+    font-size: clamp(2.125rem, 6.8vw, 5.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    font-weight: 450;
+    color: var(--color-white);
+    text-wrap: pretty;
+  }
+
+  .sk-capabilities-supporting {
+    font-size: clamp(1rem, 1.2vw, 1.1875rem);
+    line-height: 1.65;
+    color: var(--color-muted-light-text);
+    max-width: 48ch;
+  }
+
+  .sk-capabilities-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .sk-capability-row {
+    border-bottom: 1px solid var(--color-border-dark);
+    padding-block: clamp(1.75rem, 3.5vw, 3.25rem);
+  }
+
+  .sk-capability-article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+
+  @media (min-width: 30rem) {
+    .sk-capability-article {
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      gap: 1rem 1.75rem;
+    }
+  }
+
+  .sk-capability-num {
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-light-text);
+  }
+
+  .sk-capability-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .sk-capability-title {
+    font-size: clamp(1.625rem, 4vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.034em;
+    font-weight: 450;
+    color: var(--color-white);
+  }
+
+  .sk-capability-cat {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted-light-text);
+  }
+
+  .sk-capability-desc {
+    margin-top: 0.9rem;
+    font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--color-muted-light-text);
+    max-width: 60ch;
+  }
+
+  .sk-capability-evidence {
+    margin-top: 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-white);
+    max-width: 58ch;
+  }
+
+  .sk-capability-techs {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .sk-capability-tech-chip {
+    font-size: 0.8125rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-white);
+  }
+
+  .sk-capability-projects {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+  }
+
+  /* ── 09. Currently Exploring (#F1F1F1) ───────────────────────────────── */
+  .sk-exploring-section {
+    background-color: var(--color-off-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-exploring-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 64rem) {
+    .sk-exploring-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .sk-exploring-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .sk-exploring-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sk-exploring-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .sk-exploring-card {
+    height: 100%;
+    padding: 1.5rem;
+    background-color: var(--color-white);
+    border: 1px solid rgba(28, 29, 32, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .sk-exploring-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .sk-exploring-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-exploring-name {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .sk-exploring-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-exploring-btn {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    cursor: pointer;
+  }
+
+  /* ── 10. Optional Logo Marquee ───────────────────────────────────────── */
+  .sk-marquee-section {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--color-border-light);
+    background-color: var(--color-white);
+  }
+
+  .sk-marquee-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-right: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .sk-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .sk-marquee-label {
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    color: var(--color-charcoal);
+  }
+
+  /* ── 11. Honest Unpublished Verified Disciplines Overview ────────────── */
+  .sk-overview-section {
+    padding-block: clamp(3.5rem, 7vw, 7rem);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-overview-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .sk-overview-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .sk-overview-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 48rem) {
+    .sk-overview-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2.5rem, 4.5vw, 4rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sk-overview-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: clamp(2rem, 3.5vw, 3.25rem);
+    }
+  }
+
+  .sk-overview-num {
+    display: block;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+    margin-bottom: 0.9rem;
+  }
+
+  .sk-overview-rule {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-border-light);
+    margin-bottom: 1.4rem;
+  }
+
+  .sk-overview-title {
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+    line-height: 1.22;
+    letter-spacing: -0.022em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+  }
+
+  .sk-overview-desc {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--color-muted-dark-text);
+  }
+
+  .sk-overview-links {
+    margin-top: clamp(3rem, 5.5vw, 4.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.25rem;
+  }
+
+  .sk-overview-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  /* ── 12. Homepage Skills Preview ─────────────────────────────────────── */
+  .sk-home-preview {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(4.5rem, 9vw, 9.5rem);
+    border-top: 1px solid rgba(28, 29, 32, 0.1);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-home-preview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .sk-home-preview-grid {
+      grid-template-columns: minmax(18rem, 0.42fr) minmax(0, 0.58fr);
+      column-gap: clamp(3rem, 5.5vw, 6rem);
+    }
+  }
+
+  .sk-home-preview-tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 24rem) {
+    .sk-home-preview-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .sk-home-preview-tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .sk-home-preview-tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .sk-home-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.25rem;
+    background-color: var(--color-off-white);
+    border: 1px solid rgba(28, 29, 32, 0.08);
+  }
+
+  .sk-home-tile-name {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .sk-home-tile-cat {
+    font-size: 0.78rem;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* ── 13. Reduced Motion Guarantees ───────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .sk-icon,
+    .sk-tile-arrow,
+    .sk-card-arrow,
+    .sk-list-name,
+    .sk-list-arrow {
+      transition-duration: 0.01ms !important;
+      transform: none !important;
+    }
+  }
+}

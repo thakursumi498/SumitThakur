@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Fullscreen Cinematic Homepage Hero (Prompt 11)
+   - Inspired by Dennis Snellenberg's editorial studio composition
+   - Studio-calibrated Neutral Grey (#999D9E center key light over #73777A
+     accessible contrast ground) guaranteeing WCAG AA readability for white
+     header navigation (>= 4.5:1) and display typography (>= 3.2:1)
+   - Wrapped in @layer components for Tailwind CSS v4 cascade harmony
+   ========================================================================== */
+
+@layer components {
+  .hero-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: clip;
+    overflow-y: hidden;
+    background-color: #6e7275;
+    color: var(--color-white);
+    isolation: isolate;
+  }
+
+  /* Monochromatic editorial studio cyclorama — authentic Neutral Grey studio light center
+     with WCAG AA contrast scrims for white header navigation (>= 4.8:1) and display marquee (>= 3.4:1) */
+  .hero-studio-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: #6e7275;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(28, 29, 32, 0.32) 0%,
+        rgba(28, 29, 32, 0.08) 18%,
+        rgba(28, 29, 32, 0.04) 44%,
+        rgba(28, 29, 32, 0.3) 100%
+      ),
+      radial-gradient(
+        ellipse 64% 66% at 50% 40%,
+        #8f9395 0%,
+        #85898b 46%,
+        #787c7f 76%,
+        #6e7275 100%
+      );
+    pointer-events: none;
+  }
+
+  /* Central portrait architectural stage anchored cleanly to bottom edge */
+  .hero-portrait-stage {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100%;
+    padding-top: max(4.75rem, env(safe-area-inset-top));
+    pointer-events: none;
+  }
+
+  .hero-portrait-vessel {
+    position: relative;
+    pointer-events: auto;
+    width: min(88vw, 24.5rem);
+    height: min(78svh, 42rem);
+    max-height: calc(100% - 3.75rem);
+  }
+
+  @media (min-width: 48rem) {
+    .hero-portrait-vessel {
+      width: min(58vw, 31rem);
+      height: calc(min(84svh, 54rem) + 2.5rem);
+      margin-bottom: -2.5rem;
+    }
+  }
+
+  /* Compact laptop (1024px–1279px): slim arch proportions leave generous air
+     between centered portrait, left location pill, and right designation.
+     Subtle bottom bleed (`margin-bottom: -4.5rem` + taller vessel) guarantees zero
+     bottom gap during upward `-7.5%` scroll-out parallax. */
+  @media (min-width: 64rem) {
+    .hero-portrait-vessel {
+      width: clamp(21rem, 32vw, 27rem);
+      height: calc(min(86svh, 54rem) + 4.5rem);
+      max-height: calc(100% - 0.75rem);
+      margin-bottom: -4.5rem;
+    }
+  }
+
+  /* Standard & wide desktop (1280px+) */
+  @media (min-width: 80rem) {
+    .hero-portrait-vessel {
+      width: clamp(28rem, 35vw, 39rem);
+      height: calc(min(88svh, 58rem) + 5rem);
+      margin-bottom: -5rem;
+    }
+  }
+
+  @media (min-width: 100rem) {
+    .hero-portrait-vessel {
+      width: clamp(36rem, 34vw, 48rem);
+      height: calc(min(92svh, 70rem) + 5.5rem);
+      margin-bottom: -5.5rem;
+    }
+  }
+
+  /* Architectural studio frame used strictly until authentic portrait photograph is supplied */
+  .hero-portrait-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(28, 29, 32, 0.08) 0%,
+      rgba(28, 29, 32, 0.22) 55%,
+      rgba(28, 29, 32, 0.48) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-inline: 1px solid rgba(255, 255, 255, 0.14);
+    border-top-left-radius: clamp(11rem, 22vw, 20rem);
+    border-top-right-radius: clamp(11rem, 22vw, 20rem);
+    overflow: hidden;
+  }
+
+  /* Subtle editorial registration crosshairs inside studio placeholder */
+  .hero-portrait-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 1.25rem 1.25rem 0 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-inline: 1px solid rgba(255, 255, 255, 0.07);
+    border-top-left-radius: clamp(10rem, 21vw, 19rem);
+    border-top-right-radius: clamp(10rem, 21vw, 19rem);
+    pointer-events: none;
+  }
+
+  /* Right-side / Mobile bottom editorial designation typography */
+  .hero-designation-text {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.1875rem, 4.4vw, 1.625rem);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.018em;
+    color: var(--color-white);
+  }
+
+  @media (min-width: 48rem) {
+    .hero-designation-text {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-designation-text {
+      font-size: clamp(1.5rem, 2.05vw, 2.5rem);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .hero-designation-text {
+      font-size: clamp(1.75rem, 2.35vw, 2.625rem);
+    }
+  }
+
+  /* Unobtrusive WCAG 2.1 SC 2.2.2 Pause/Play control for continuous marquee */
+  .hero-marquee-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-full);
+    background-color: rgba(28, 29, 32, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: var(--color-white);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .hero-marquee-control:hover {
+    background-color: var(--color-electric-blue);
+    border-color: transparent;
+  }
+
+  .hero-marquee-control:active {
+    transform: scale(0.95);
+  }
+
+  /* Short landscape phone safety (e.g. 844x390) */
+}
+
+@media (max-height: 30rem) {
+  .hero-section {
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  .hero-portrait-stage {
+    padding-top: 3.5rem;
+  }
+
+  .hero-portrait-vessel {
+    width: clamp(12.5rem, 24vw, 16.5rem);
+    height: calc(100dvh - 3.5rem);
+    max-height: 22rem;
+    margin-bottom: 0;
+  }
+
+  .hero-portrait-placeholder {
+    padding-top: 1.25rem;
+  }
+
+  .hero-portrait-dev-meta {
+    margin-top: 0.5rem;
+  }
+
+  .hero-portrait-dev-sub {
+    display: none;
+  }
+
+  .hero-foreground-stack {
+    padding-top: 3rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .hero-marquee-wrapper-spacing {
+    margin-bottom: 0.625rem;
+  }
+
+  .hero-marquee-text {
+    font-size: clamp(2.75rem, 7.5vw, 3.75rem);
+  }
+
+  .hero-designation-text {
+    font-size: clamp(1.0625rem, 2.15vw, 1.25rem);
+  }
+
+  [data-hero-arrow] {
+    margin-bottom: 0.35rem;
+  }
+
+  [data-hero-marquee-control] {
+    top: -2.75rem;
+  }
+}
+
+/* WCAG 1.4.10 Reflow / 400% Desktop Zoom (e.g. 320x256): prevent Pause button overlapping top-right menu */
+@media (max-height: 24rem) {
+  [data-hero-marquee-control] {
+    left: max(var(--container-padding), var(--safe-left));
+    right: auto;
+    top: -3.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-text {
+    white-space: normal;
+  }
+}
+@layer components {
+  .hero-portrait-disclosure {
+    position: absolute;
+    inset-block-start: max(5rem, calc(env(safe-area-inset-top) + 4.75rem));
+    inset-inline-start: var(--container-padding);
+    padding: 0.3rem 0.55rem;
+    background: var(--color-charcoal);
+    color: var(--color-white);
+  }
+}

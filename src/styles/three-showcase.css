@@ -1,0 +1,311 @@
+/* ==========================================================================
+   SIGNATURE 3D SCULPTURAL INTERLUDE — Phase 8.1
+   Charcoal #1C1D20 gallery canvas · Brushed Chrome · Electric Blue #455CE9
+   ========================================================================== */
+
+.three-section {
+  position: relative;
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  padding-block: clamp(4.25rem, 8.5vw, 7.5rem);
+  overflow-x: clip;
+}
+
+.three-container {
+  width: 100%;
+  max-width: calc(var(--container-width) + var(--container-padding) * 2);
+  margin-inline: auto;
+  padding-inline: max(var(--container-padding), env(safe-area-inset-left));
+}
+
+.three-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .three-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: clamp(3rem, 5vw, 5.25rem);
+  }
+}
+
+/* ── Editorial Left Column ──────────────────────────────────────────────── */
+
+.three-copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.three-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.three-headline {
+  margin-top: 1rem;
+  font-size: clamp(2.15rem, 4.8vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+  max-width: 15ch;
+}
+
+.three-supporting {
+  margin-top: 1.35rem;
+  font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 34rem;
+}
+
+.three-specs {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem 1.75rem;
+  width: 100%;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 560px) {
+  .three-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.three-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.three-spec-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.three-spec-value {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.three-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.three-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-white);
+  transition: color 0.22s ease;
+}
+
+.three-link:hover {
+  color: #9eb3ff;
+}
+
+.three-motion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.three-motion-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Sculptural 3D Canvas Stage (Fixed Proportions -> 0.00 CLS) ─────────── */
+
+.three-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 300px;
+  max-height: 540px;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(92, 74, 62, 0.22), transparent 52%),
+    linear-gradient(180deg, #171617 0%, #111113 100%);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+@media (min-width: 1024px) {
+  .three-stage {
+    min-height: 440px;
+  }
+}
+
+.three-stage-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 52% 48%, rgba(255, 240, 224, 0.045), transparent 62%);
+}
+
+.three-monogram-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.three-section[data-three-ready="true"] .three-monogram-tilt {
+  will-change: transform;
+}
+
+.three-fallback-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 1;
+  transition: opacity 0.45s var(--ease-editorial);
+  pointer-events: none;
+}
+
+.three-fallback-layer--studio {
+  padding: 0;
+}
+
+.three-monogram-img {
+  object-fit: cover;
+  object-position: 50% 48%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.three-monogram-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 360px at var(--sheen-x, 50%) var(--sheen-y, 38%),
+    rgba(255, 248, 238, 0.22) 0%,
+    rgba(196, 206, 224, 0.08) 42%,
+    transparent 72%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 0.35s ease;
+}
+
+.three-fallback-layer--hidden {
+  opacity: 0;
+}
+
+.three-fallback-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 560px;
+  max-height: 420px;
+}
+
+.three-canvas-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-editorial);
+  pointer-events: none;
+}
+
+.three-canvas-layer--visible {
+  opacity: 1;
+}
+
+.three-canvas-root {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+
+.three-stage-badge {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 9999px;
+  background-color: rgba(28, 29, 32, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.three-stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-electric-blue);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .three-fallback-layer,
+  .three-canvas-layer,
+  .three-monogram-sheen {
+    transition: none;
+  }
+
+  .three-monogram-tilt {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .three-monogram-sheen {
+    opacity: 0 !important;
+  }
+}
+
+@media print {
+  [data-signature-showcase] {
+    display: none !important;
+  }
+}

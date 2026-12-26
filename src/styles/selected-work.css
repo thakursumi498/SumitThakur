@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Homepage Section 04 — Editorial Selected Work Showcase (Prompt 15)
+   Primary creative direction: Dennis Snellenberg "Recent Work" editorial rows.
+   - Single semantic <ul> / <li> / <TransitionLink> list (zero duplicate links!)
+   - Desktop fine-pointer (>= 1024px): Oversized editorial rows + 1px dividers +
+     subtle opposing hover displacement + floating cursor preview + View cursor.
+   - Mobile (< 768px): Single-column editorial thumbnail gallery.
+   - Tablet (768px–1023px), touch/coarse-pointer devices & reduced-motion desktop:
+     Clean 2-column visible editorial thumbnail gallery (hover never required).
+   - Wrapped in @layer components so Tailwind v4 utility classes layer cleanly.
+   ========================================================================== */
+
+@layer components {
+  .selected-work-section {
+    position: relative;
+    z-index: var(--z-base);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(5.5rem, 11vw, 10rem);
+  }
+
+  .selected-work-container {
+    width: 100%;
+    max-width: calc(84rem + var(--container-padding) * 2);
+    margin-inline: auto;
+    padding-inline: max(var(--container-padding), env(safe-area-inset-left));
+  }
+
+  .selected-work-header {
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .selected-work-section:not([data-selected-work-layout="gallery"]) .selected-work-header {
+      padding-inline: clamp(1.5rem, 3.8vw, 4rem);
+    }
+  }
+
+  .selected-work-eyebrow {
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* ------------------------------------------------------------------------
+     Responsive Project List <-> Editorial Gallery Morph (Single Link Per Item)
+     ------------------------------------------------------------------------ */
+  .selected-work-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(3rem, 8vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .selected-work-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.75rem, 3.5vw, 3rem);
+      row-gap: clamp(3.25rem, 5vw, 4.5rem);
+    }
+  }
+
+  /* Desktop Fine-Pointer Interactive Row Mode (>= 1024px) */
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .selected-work-list:not([data-layout-mode="gallery"]) {
+      display: block;
+    }
+  }
+
+  /* Force gallery mode explicitly when requested (e.g. reduced motion or playground toggle) */
+  .selected-work-list[data-layout-mode="gallery"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(3rem, 7vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .selected-work-list[data-layout-mode="gallery"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.75rem, 3.5vw, 3rem);
+      row-gap: clamp(3.25rem, 5vw, 4.5rem);
+    }
+  }
+
+  /* Individual Row / Gallery Item */
+  .selected-work-item {
+    position: relative;
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-item {
+      border-top: 1px solid var(--color-border-light-raw);
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-item:last-child {
+      border-bottom: 1px solid var(--color-border-light-raw);
+    }
+  }
+
+  .selected-work-link {
+    display: block;
+    width: 100%;
+    color: var(--color-charcoal);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-normal) var(--ease-standard),
+      opacity var(--duration-normal) var(--ease-standard);
+  }
+
+  .selected-work-link:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 4px;
+  }
+
+  /* Visible Editorial Thumbnail Frame (shown on mobile, tablet, touch, and reduced motion) */
+  .selected-work-thumb-wrap {
+    display: block;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-thumb-wrap {
+      display: none;
+    }
+  }
+
+  .selected-work-list[data-layout-mode="gallery"] .selected-work-thumb-wrap {
+    display: block;
+  }
+
+  /* Row Text Layout */
+  .selected-work-row-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .selected-work-title-wrap {
+    border-bottom: 1px solid var(--color-border-light-raw);
+    padding-bottom: 1rem;
+    transition:
+      transform 0.4s var(--ease-standard),
+      opacity 0.4s var(--ease-standard),
+      color 0.3s var(--ease-standard);
+  }
+
+  .selected-work-title {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.625rem, 6vw, 2.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .selected-work-meta-wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    transition:
+      transform 0.4s var(--ease-standard),
+      opacity 0.4s var(--ease-standard);
+  }
+
+  .selected-work-category {
+    font-family: var(--font-sans-stack);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* Desktop Editorial Row Typography & Signature Opposing Hover Shift (>= 1024px fine pointer) */
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-link {
+      min-height: clamp(9.25rem, 11.5vw, 11.75rem);
+      display: flex;
+      align-items: center;
+      padding-block: clamp(2.25rem, 3.2vw, 3.25rem);
+      padding-inline: clamp(1.5rem, 3.8vw, 4rem);
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-row-inner {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(2rem, 4vw, 4.5rem);
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-title-wrap {
+      border-bottom: none;
+      padding-bottom: 0;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-title {
+      font-size: clamp(2.5rem, 4.85vw, 5.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.032em;
+      font-weight: 400;
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-meta-wrap {
+      flex: 0 0 auto;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"]) .selected-work-category {
+      font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+      color: var(--color-charcoal);
+    }
+
+    /* Opposing subtle horizontal displacement on hover (14px left / 8px right + dimmed contrast for preview legibility) */
+    .selected-work-list:not([data-layout-mode="gallery"])
+      .selected-work-link:hover
+      .selected-work-title-wrap {
+      transform: translate3d(-14px, 0, 0);
+      opacity: 0.42;
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"])
+      .selected-work-link:hover
+      .selected-work-meta-wrap {
+      transform: translate3d(8px, 0, 0);
+      opacity: 0.42;
+    }
+
+    /* Keyboard focus preserves full crisp contrast alongside Electric Blue accent & outline ring */
+    .selected-work-list:not([data-layout-mode="gallery"])
+      .selected-work-link:focus-visible
+      .selected-work-title-wrap {
+      transform: translate3d(-8px, 0, 0);
+      opacity: 1;
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"])
+      .selected-work-link:focus-visible
+      .selected-work-title {
+      color: var(--color-electric-blue);
+    }
+
+    .selected-work-list:not([data-layout-mode="gallery"])
+      .selected-work-link:focus-visible
+      .selected-work-meta-wrap {
+      transform: translate3d(4px, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  /* Gallery Mode Hover Polish (subtle editorial focus/hover title accent) */
+  @media (hover: hover) and (pointer: fine) {
+    .selected-work-list[data-layout-mode="gallery"] .selected-work-link:hover .selected-work-title,
+    .selected-work-list[data-layout-mode="gallery"]
+      .selected-work-link:focus-visible
+      .selected-work-title {
+      color: var(--color-electric-blue);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     More Work Pill Magnetic CTA (Centered Below Final Divider)
+     Semantic @layer components styling so reduced-motion solid hover works cleanly
+     ------------------------------------------------------------------------ */
+  .selected-work-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(3.5rem, 6.5vw, 5.5rem);
+  }
+
+  .more-work-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: clamp(10.75rem, 13.5vw, 12.5rem);
+    height: clamp(3.875rem, 4.8vw, 4.75rem);
+    padding-inline: clamp(2rem, 3vw, 2.75rem);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-border-light-raw);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-normal) var(--ease-standard),
+      color var(--duration-normal) var(--ease-standard),
+      border-color var(--duration-normal) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .more-work-pill:active {
+    transform: scale(0.975);
+  }
+
+  .more-work-pill:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 4px;
+  }
+
+  .more-work-pill-fill {
+    position: absolute;
+    left: -18%;
+    top: -45%;
+    width: 136%;
+    height: 190%;
+    border-radius: 50%;
+    background-color: var(--color-electric-blue);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate3d(0, 108%, 0);
+    transition: transform 0.5s var(--ease-page-transition);
+  }
+
+  .more-work-pill[data-curved-fill="gsap"] .more-work-pill-fill {
+    transform: translate3d(0, 108%, 0);
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .more-work-pill:not([data-curved-fill="reduced"]):hover,
+    .more-work-pill:not([data-curved-fill="reduced"]):focus-visible {
+      color: var(--color-white);
+      border-color: transparent;
+    }
+
+    .more-work-pill:not([data-curved-fill="gsap"]):not([data-curved-fill="reduced"]):hover
+      .more-work-pill-fill,
+    .more-work-pill:not([data-curved-fill="gsap"]):not([data-curved-fill="reduced"]):focus-visible
+      .more-work-pill-fill {
+      transform: translate3d(0, 0%, 0);
+    }
+  }
+
+  /* Reduced-motion solid Electric Blue hover fallback */
+  .more-work-pill[data-curved-fill="reduced"]:hover,
+  .more-work-pill[data-curved-fill="reduced"]:focus-visible {
+    background-color: var(--color-electric-blue);
+    color: var(--color-white);
+    border-color: transparent;
+  }
+
+  .more-work-pill[data-curved-fill="reduced"] .more-work-pill-fill {
+    display: none;
+  }
+
+  .more-work-count {
+    font-size: 0.72em;
+    font-weight: 450;
+    line-height: 1;
+    margin-left: 0.3rem;
+    transform: translateY(-0.42em);
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Under OS prefers-reduced-motion: show clean static 2-column gallery on desktop too */
+@media (prefers-reduced-motion: reduce) {
+  .selected-work-header {
+    padding-inline: 0 !important;
+  }
+
+  .selected-work-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(3rem, 7vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .selected-work-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.75rem, 3.5vw, 3rem);
+      row-gap: clamp(3.25rem, 5vw, 4.5rem);
+    }
+  }
+
+  .selected-work-item {
+    border-top: none !important;
+    border-bottom: none !important;
+  }
+
+  .selected-work-thumb-wrap {
+    display: block !important;
+  }
+
+  .selected-work-link {
+    display: block !important;
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+
+  .selected-work-row-inner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.875rem !important;
+  }
+
+  .selected-work-title-wrap {
+    border-bottom: 1px solid var(--color-border-light-raw) !important;
+    padding-bottom: 1rem !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .selected-work-meta-wrap {
+    transform: none !important;
+    opacity: 1 !important;
+    justify-content: space-between !important;
+  }
+
+  .selected-work-title {
+    font-size: clamp(1.625rem, 2.4vw, 2.125rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .selected-work-link:hover .selected-work-title,
+  .selected-work-link:focus-visible .selected-work-title {
+    color: var(--color-electric-blue) !important;
+  }
+
+  .more-work-pill:hover,
+  .more-work-pill:focus-visible {
+    background-color: var(--color-electric-blue);
+    color: var(--color-white);
+    border-color: transparent;
+  }
+
+  .more-work-pill-fill {
+    display: none !important;
+  }
+}

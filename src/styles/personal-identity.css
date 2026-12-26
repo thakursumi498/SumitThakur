@@ -1,0 +1,1489 @@
+/* ==========================================================================
+   Personal Identity, Philosophy, Core Values, Working Principles, Beyond Coding,
+   Lifestyle Photography, Future Direction, Signature Statement & About Conclusion
+   (Prompt 25 — Phase 5 Capstone)
+
+   - Palette: Charcoal #1C1D20, Pure White #FFFFFF, Off-White #F1F1F1,
+     Neutral Grey #999D9E, Electric Blue #455CE9 (selective accents only).
+   - Zero gradients, zero glassmorphism, zero fake iconography.
+   - Wrapped in @layer components for clean Tailwind CSS v4 override order.
+   ========================================================================== */
+
+@layer components {
+  /* ── Shared Editorial Primitives ─────────────────────────────────────── */
+  .pi-eyebrow {
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-eyebrow--dark {
+    color: var(--color-muted-light-text);
+  }
+
+  .pi-section-heading {
+    display: flow-root;
+    margin-top: clamp(0.85rem, 1.8vw, 1.25rem);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.85rem, 7.2vw, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.036em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  /* Native fragment / keyboard jump clearance beneath sticky chapter bar */
+  [data-about-coordinator] section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  .pi-section-supporting {
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1rem, 1.15vw, 1.1875rem);
+    line-height: 1.65;
+    color: var(--color-muted-dark-text);
+    max-width: 48ch;
+    text-wrap: pretty;
+  }
+
+  /* ── 01. About Page Chapter Index & Reading Progress Bar ─────────────── */
+  .pi-chapter-bar {
+    position: relative;
+    z-index: 25;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid rgba(28, 29, 32, 0.1);
+    border-bottom: 1px solid rgba(28, 29, 32, 0.1);
+  }
+
+  @media (min-width: 64rem) {
+    .pi-chapter-bar {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  .pi-chapter-bar-inner {
+    padding-block: 0.85rem;
+  }
+
+  @media (min-width: 64rem) {
+    .pi-chapter-bar-inner {
+      /* Preserve clean right-hand clearance beneath fixed top-right FloatingMenuButton */
+      padding-right: clamp(7rem, 10vw, 9.5rem);
+    }
+  }
+
+  .pi-chapter-nav {
+    width: 100%;
+    padding-block: 4px;
+    margin-block: -4px;
+  }
+
+  .pi-chapter-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 1.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .pi-chapter-list {
+      gap: 0.35rem 1.85rem;
+    }
+  }
+
+  .pi-chapter-item {
+    flex-shrink: 0;
+  }
+
+  .pi-chapter-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.35rem;
+    margin-inline: -0.35rem;
+    border-radius: 4px;
+    font-family: var(--font-sans-stack);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    font-weight: 450;
+    color: var(--color-muted-dark-text);
+    white-space: nowrap;
+    transition: color var(--duration-normal) var(--ease-standard);
+  }
+
+  .pi-chapter-link:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: -2px;
+  }
+
+  .pi-chapter-link:hover,
+  .pi-chapter-link:focus-visible {
+    color: var(--color-charcoal);
+  }
+
+  .pi-chapter-link[data-active="true"] {
+    color: var(--color-charcoal);
+    font-weight: 500;
+  }
+
+  .pi-chapter-num {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+    transition: color var(--duration-normal) var(--ease-standard);
+  }
+
+  .pi-chapter-link[data-active="true"] .pi-chapter-num {
+    color: var(--color-accent-text-light);
+  }
+
+  .pi-chapter-progress-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background-color: transparent;
+    overflow: hidden;
+  }
+
+  .pi-chapter-progress-fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-electric-blue);
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  /* ── 02. Dark Charcoal Personal Philosophy & Manifesto ───────────────── */
+  .pi-philosophy-section {
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    padding-block: clamp(5rem, 11vw, 12.5rem);
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  .pi-philosophy-top {
+    margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .pi-philosophy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+    align-items: end;
+  }
+
+  @media (min-width: 64rem) {
+    .pi-philosophy-grid {
+      grid-template-columns: minmax(0, 1.75fr) minmax(18rem, 0.95fr);
+      column-gap: clamp(3rem, 6vw, 6.5rem);
+    }
+  }
+
+  .pi-philosophy-headline {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.125rem, 9.2vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-white);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .pi-philosophy-headline {
+      font-size: clamp(3.25rem, 7vw, 5.75rem);
+      line-height: 1.02;
+      letter-spacing: -0.044em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pi-philosophy-headline {
+      font-size: clamp(4rem, 7.6vw, 8.75rem);
+      line-height: 1;
+      letter-spacing: -0.048em;
+    }
+  }
+
+  .pi-philosophy-arrow {
+    margin-top: clamp(1.75rem, 3.5vw, 3rem);
+    color: var(--color-muted-light-text);
+  }
+
+  .pi-philosophy-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 56ch;
+  }
+
+  .pi-philosophy-paragraph {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.0625rem, 1.3vw, 1.3125rem);
+    line-height: 1.62;
+    letter-spacing: -0.008em;
+    color: var(--color-muted-light-text);
+    text-wrap: pretty;
+  }
+
+  /* Optional WCAG-safe scroll emphasis statement inside philosophy */
+  .pi-philosophy-emphasis {
+    margin-top: clamp(4rem, 8vw, 7.5rem);
+    padding-top: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .pi-philosophy-emphasis-text {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.625rem, 3.6vw, 3.35rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 420;
+    color: var(--color-white);
+    max-width: 34ch;
+    text-wrap: pretty;
+  }
+
+  .pi-philosophy-emphasis-note {
+    margin-top: 1.25rem;
+    font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+    line-height: 1.6;
+    color: var(--color-muted-light-text);
+    max-width: 56ch;
+  }
+
+  /* Personal Manifesto (numbered oversized statements) */
+  .pi-manifesto {
+    margin-top: clamp(4.5rem, 8.5vw, 8rem);
+    padding-top: clamp(3rem, 5.5vw, 4.5rem);
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .pi-manifesto-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pi-manifesto-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-block: clamp(1.4rem, 3.2vw, 3rem);
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  @media (min-width: 30rem) {
+    .pi-manifesto-row {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 1rem 1.75rem;
+    }
+  }
+
+  .pi-manifesto-row:first-child {
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .pi-manifesto-num {
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-light-text);
+  }
+
+  .pi-manifesto-statement {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.375rem, 5.4vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.034em;
+    font-weight: 420;
+    color: var(--color-white);
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  /* Engineering / Creative / Problem-Solving Philosophy Pillars */
+  .pi-pillars-grid {
+    margin-top: clamp(4.5rem, 8vw, 7.5rem);
+    padding-top: clamp(3rem, 5.5vw, 4.5rem);
+    border-top: 1px solid var(--color-border-dark);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 64rem) {
+    .pi-pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(3rem, 5vw, 5.5rem);
+    }
+
+    .pi-pillars-grid[data-pillar-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pi-pillar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pi-pillar-heading {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    font-weight: 450;
+    color: var(--color-white);
+  }
+
+  .pi-pillar-statement {
+    font-size: clamp(0.95rem, 1.08vw, 1.0625rem);
+    line-height: 1.65;
+    color: var(--color-muted-light-text);
+  }
+
+  .pi-pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pi-pillar-tag {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-white);
+  }
+
+  .pi-pillar-steps {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .pi-pillar-step {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .pi-pillar-step-num {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-light-text);
+  }
+
+  .pi-pillar-step-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-white);
+  }
+
+  .pi-pillar-step-desc {
+    margin-top: 0.2rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-muted-light-text);
+  }
+
+  .pi-philosophy-projects {
+    margin-top: clamp(3.5rem, 6.5vw, 5.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .pi-philosophy-project-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.75rem;
+  }
+
+  .pi-dark-project-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.65rem;
+    min-height: 2.75rem;
+    font-size: 1rem;
+    font-weight: 450;
+    color: var(--color-white);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    padding-bottom: 0.2rem;
+    transition:
+      border-color var(--duration-normal) var(--ease-standard),
+      color var(--duration-normal) var(--ease-standard);
+  }
+
+  .pi-dark-project-link:hover,
+  .pi-dark-project-link:focus-visible {
+    border-color: var(--color-electric-blue);
+    color: var(--color-white);
+  }
+
+  .pi-dark-project-cat {
+    font-size: 0.8125rem;
+    color: var(--color-muted-light-text);
+  }
+
+  /* ── 03. Core Values & Working Principles (White Editorial Canvas) ───── */
+  .pi-values-section {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(5rem, 10vw, 10.5rem);
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  .pi-values-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5.5vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .pi-values-grid {
+      grid-template-columns: minmax(17rem, 0.36fr) minmax(0, 0.64fr);
+      column-gap: clamp(3.5rem, 6vw, 6.5rem);
+    }
+
+    .pi-values-header-col {
+      position: sticky;
+      top: 6.75rem;
+    }
+  }
+
+  .pi-values-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .pi-value-row {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .pi-value-heading-reset {
+    margin: 0;
+    font: inherit;
+  }
+
+  .pi-value-row-header,
+  .pi-value-trigger {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.6rem 0.7rem;
+    padding-block: clamp(1.5rem, 2.8vw, 2.5rem);
+    text-align: left;
+    background: transparent;
+    border: 0;
+  }
+
+  .pi-value-trigger {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 2rem;
+    cursor: pointer;
+  }
+
+  @media (min-width: 30rem) {
+    .pi-value-row-header {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: 0.75rem 1.25rem;
+    }
+
+    .pi-value-trigger {
+      grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+      gap: 0.75rem 1.25rem;
+    }
+  }
+
+  .pi-value-num {
+    padding-top: 0.35rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+    transition: color 0.35s var(--ease-standard);
+  }
+
+  .pi-value-main,
+  .pi-value-trigger-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .pi-value-title {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.375rem, 5.2vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+    overflow-wrap: break-word;
+    transition:
+      transform 0.35s var(--ease-standard),
+      color 0.35s var(--ease-standard);
+  }
+
+  .pi-value-short {
+    font-size: clamp(0.95rem, 1.1vw, 1.125rem);
+    line-height: 1.55;
+    color: var(--color-muted-dark-text);
+    max-width: 52ch;
+  }
+
+  .pi-value-toggle-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: 0.15rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(28, 29, 32, 0.16);
+    flex-shrink: 0;
+    transition:
+      border-color 0.35s var(--ease-standard),
+      background-color 0.35s var(--ease-standard);
+  }
+
+  .pi-value-toggle-bar {
+    position: absolute;
+    width: 0.75rem;
+    height: 1.5px;
+    background-color: var(--color-charcoal);
+    transition:
+      transform 0.38s var(--ease-page-transition),
+      background-color 0.3s var(--ease-standard),
+      opacity 0.25s var(--ease-standard);
+  }
+
+  .pi-value-toggle-bar--v {
+    transform: rotate(90deg);
+  }
+
+  .pi-value-row[data-expanded="true"] .pi-value-toggle-bar--v {
+    transform: rotate(0deg);
+    opacity: 0;
+  }
+
+  .pi-value-row[data-expanded="true"] .pi-value-num {
+    color: var(--color-accent-text-light);
+  }
+
+  .pi-value-row[data-expanded="true"] .pi-value-toggle-icon {
+    border-color: var(--color-electric-blue);
+    background-color: var(--color-electric-blue);
+  }
+
+  .pi-value-row[data-expanded="true"] .pi-value-toggle-bar {
+    background-color: var(--color-white);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pi-value-row--interactive:not([data-reduced="true"]) .pi-value-trigger:hover .pi-value-title {
+      transform: translateX(0.5rem);
+    }
+
+    .pi-value-row--interactive .pi-value-trigger:hover .pi-value-num {
+      color: var(--color-accent-text-light);
+    }
+
+    .pi-value-row--interactive .pi-value-trigger:hover .pi-value-toggle-icon {
+      border-color: var(--color-electric-blue);
+    }
+  }
+
+  .pi-value-panel {
+    overflow: hidden;
+  }
+
+  .pi-value-details-inner {
+    padding-left: 0;
+    padding-bottom: clamp(1.5rem, 2.8vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .pi-value-details-inner {
+      padding-left: 3.5rem;
+      padding-right: 2.75rem;
+    }
+  }
+
+  .pi-value-description,
+  .pi-value-application {
+    font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+    line-height: 1.65;
+    color: var(--color-charcoal);
+    max-width: 58ch;
+  }
+
+  .pi-value-application {
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-value-application-label {
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .pi-value-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .pi-value-ref-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    transition: color var(--duration-normal) var(--ease-standard);
+  }
+
+  .pi-value-ref-link:hover,
+  .pi-value-ref-link:focus-visible {
+    color: var(--color-accent-text-light);
+  }
+
+  /* Dennis-inspired 3-Column Working Principles */
+  .pi-principles-header {
+    margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  .pi-principles-heading {
+    margin-top: 0.75rem;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+  }
+
+  .pi-principles-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  @media (min-width: 48rem) {
+    .pi-principles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2.5rem, 4.5vw, 4rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pi-principles-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(3rem, 5vw, 5rem);
+    }
+  }
+
+  .pi-principle-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .pi-principle-num {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-principle-cat {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-principle-rule {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-border-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .pi-principle-title {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.375rem, 2vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.022em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+  }
+
+  .pi-principle-desc {
+    margin-top: 0.85rem;
+    font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+    line-height: 1.65;
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-principle-example {
+    margin-top: 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-charcoal);
+  }
+
+  .pi-principle-links {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  /* ── 04. Beyond Coding & Personal Interests ──────────────────────────── */
+  .pi-beyond-section {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(5rem, 9.5vw, 10rem);
+    border-top: 1px solid rgba(28, 29, 32, 0.1);
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  .pi-beyond-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 3.5rem;
+    align-items: end;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .pi-beyond-header {
+      grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+    }
+  }
+
+  .pi-beyond-intro {
+    font-size: clamp(1rem, 1.15vw, 1.1875rem);
+    line-height: 1.65;
+    color: var(--color-muted-dark-text);
+    max-width: 48ch;
+  }
+
+  .pi-interests-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .pi-interest-row {
+    border-bottom: 1px solid var(--color-border-light);
+    padding-block: clamp(1.75rem, 3.2vw, 2.85rem);
+  }
+
+  .pi-interest-article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 30rem) {
+    .pi-interest-article {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: 1.25rem 1.5rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pi-interest-article {
+      grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    }
+  }
+
+  .pi-interest-num {
+    padding-top: 0.4rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-interest-body {
+    min-width: 0;
+  }
+
+  .pi-interest-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 1.25rem;
+  }
+
+  .pi-interest-title {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.45rem, 5.6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+    overflow-wrap: break-word;
+    transition: transform 0.35s var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pi-interest-row[data-has-preview="true"]:hover .pi-interest-title {
+      transform: translateX(0.45rem);
+    }
+  }
+
+  .pi-interest-category {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-interest-short {
+    margin-top: 0.7rem;
+    font-size: clamp(1rem, 1.15vw, 1.1875rem);
+    line-height: 1.58;
+    color: var(--color-charcoal);
+    max-width: 56ch;
+  }
+
+  .pi-interest-desc {
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--color-muted-dark-text);
+    max-width: 58ch;
+  }
+
+  .pi-interest-links {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .pi-interest-inline-media {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .pi-interest-inline-media {
+      grid-column: auto;
+      width: 14rem;
+    }
+  }
+
+  .pi-interest-thumb {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-off-white);
+  }
+
+  .pi-interest-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Optional Interests Marquee */
+  .pi-interests-marquee {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .pi-interests-marquee-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .pi-interests-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.25rem, 5.5vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.036em;
+    font-weight: 420;
+    color: var(--color-charcoal);
+    white-space: nowrap;
+  }
+
+  .pi-interests-marquee-sep {
+    color: var(--color-muted-dark-text);
+  }
+
+  /* ── 05. Asymmetric Lifestyle Photography Gallery ────────────────────── */
+  .pi-gallery-section {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(4.5rem, 9vw, 9.5rem);
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  .pi-gallery-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .pi-gallery-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .pi-gallery-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.75rem);
+    align-items: start;
+  }
+
+  @media (min-width: 48rem) {
+    .pi-gallery-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(1.75rem, 3.8vw, 3.75rem);
+      row-gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .pi-photo-slot--primary {
+      grid-column: 1 / span 7;
+    }
+
+    .pi-photo-slot--secondary {
+      grid-column: 8 / span 5;
+      margin-top: clamp(2.5rem, 6vw, 6.5rem);
+    }
+
+    .pi-photo-slot--tertiary {
+      grid-column: 3 / span 7;
+    }
+
+    .pi-gallery-grid--single .pi-photo-slot--single {
+      grid-column: 1 / span 10;
+    }
+  }
+
+  .pi-photo-figure {
+    margin: 0;
+  }
+
+  .pi-photo-trigger,
+  .pi-photo-static {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+  }
+
+  .pi-photo-trigger {
+    cursor: pointer;
+  }
+
+  .pi-photo-reveal {
+    width: 100%;
+    background-color: var(--color-off-white);
+  }
+
+  .pi-photo-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.55s var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pi-photo-trigger:hover .pi-photo-img--interactive,
+    .pi-photo-trigger:focus-visible .pi-photo-img--interactive {
+      transform: scale(1.03);
+    }
+  }
+
+  .pi-photo-fallback {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background-color: var(--color-off-white);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-charcoal);
+  }
+
+  .pi-photo-fallback-alt {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-muted-dark-text);
+    max-width: 42ch;
+  }
+
+  .pi-photo-caption {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .pi-photo-caption-text {
+    color: var(--color-charcoal);
+  }
+
+  .pi-photo-caption-meta {
+    font-size: 0.78rem;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* ── 06. Future Direction & Personal Ambitions (#F1F1F1) ─────────────── */
+  .pi-future-section {
+    background-color: var(--color-off-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(5rem, 10vw, 10.5rem);
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  .pi-future-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .pi-future-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+      column-gap: clamp(3.5rem, 6vw, 6.5rem);
+    }
+  }
+
+  .pi-future-headline {
+    display: flow-root;
+    margin-top: clamp(0.9rem, 2vw, 1.35rem);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.125rem, 8.8vw, 6.75rem);
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+    text-wrap: pretty;
+  }
+
+  .pi-future-arrow {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-future-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: 54ch;
+  }
+
+  .pi-future-paragraph {
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    line-height: 1.65;
+    color: var(--color-muted-dark-text);
+    text-wrap: pretty;
+  }
+
+  .pi-future-photo {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+  }
+
+  .pi-future-photo-frame {
+    overflow: hidden;
+    background-color: var(--color-white);
+  }
+
+  .pi-ambitions {
+    margin-top: clamp(4rem, 7vw, 6rem);
+    padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
+    border-top: 1px solid rgba(28, 29, 32, 0.14);
+  }
+
+  .pi-ambitions-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 48rem) {
+    .pi-ambitions-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pi-ambitions-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pi-ambition-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pi-ambition-num {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+  }
+
+  .pi-ambition-title {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+  }
+
+  .pi-ambition-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* ── 07. Signature Statement ─────────────────────────────────────────── */
+  .pi-signature-section {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(5rem, 10vw, 10rem);
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  .pi-signature-inner {
+    max-width: 74rem;
+  }
+
+  .pi-signature-inner--center {
+    margin-inline: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pi-signature-quote {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2rem, 8.2vw, 6.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.042em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+    text-wrap: pretty;
+  }
+
+  .pi-signature-accent {
+    margin-top: 1.25rem;
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--color-accent-text-light);
+    font-weight: 450;
+  }
+
+  /* ── 08. Cinematic Dark About Conclusion & Curved Entry ──────────────── */
+  .pi-conclusion-section {
+    position: relative;
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    overflow-x: clip;
+  }
+
+  .pi-conclusion-curve-wrap {
+    position: relative;
+    width: 100%;
+    height: clamp(2.75rem, 7vw, 6.25rem);
+    margin-top: -1px;
+    overflow: hidden;
+    line-height: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pi-conclusion-curve-svg {
+    display: block;
+    width: calc(100% + 2px);
+    height: 100%;
+    margin-left: -1px;
+    max-width: none;
+  }
+
+  .pi-conclusion-body {
+    padding-top: clamp(3.75rem, 7vw, 6.5rem);
+    padding-bottom: clamp(5rem, 9vw, 9.5rem);
+  }
+
+  .pi-conclusion-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .pi-conclusion-headline-wrap {
+    max-width: 68rem;
+  }
+
+  /* Optional portrait inside the shared About and Services contact conclusion. */
+  .srv-contact-headline-cluster {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1rem, 2.2vw, 1.75rem);
+    margin-top: clamp(0.9rem, 1.8vw, 1.35rem);
+  }
+
+  .srv-contact-headline-cluster .pi-conclusion-headline {
+    margin-top: 0;
+  }
+
+  .srv-contact-portrait {
+    position: relative;
+    width: clamp(3.25rem, 6.5vw, 5.75rem);
+    height: clamp(3.25rem, 6.5vw, 5.75rem);
+    margin-top: clamp(0.15rem, 0.5vw, 0.35rem);
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+  }
+
+  .pi-conclusion-dir-arrow {
+    display: none;
+    flex-shrink: 0;
+    color: var(--color-muted-light-text);
+    padding-bottom: 0.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .pi-conclusion-dir-arrow {
+      display: inline-flex;
+    }
+  }
+
+  .pi-conclusion-headline {
+    display: flow-root;
+    margin-top: clamp(0.9rem, 1.8vw, 1.35rem);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.25rem, 9.4vw, 8.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-white);
+    text-wrap: pretty;
+  }
+
+  .pi-conclusion-supporting {
+    margin-top: clamp(1.35rem, 2.5vw, 2rem);
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    line-height: 1.62;
+    color: var(--color-muted-light-text);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+
+  /* Dennis-inspired hairline divider intersected by Electric Blue circular magnetic CTA */
+  .pi-conclusion-rule-row {
+    position: relative;
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding-block: clamp(3.5rem, 6vw, 5.25rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .pi-conclusion-rule {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-border-dark);
+  }
+
+  .pi-conclusion-cta-slot {
+    position: absolute;
+    right: clamp(0.25rem, 5vw, 5.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  .pi-conclusion-btn-parallax {
+    display: inline-flex;
+  }
+
+  /* Minimal Related Portfolio Navigation */
+  .pi-related-nav {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .pi-related-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  @media (min-width: 48rem) {
+    .pi-related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .pi-related-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: clamp(1.75rem, 3vw, 2.75rem);
+    }
+  }
+
+  .pi-related-item {
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .pi-related-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-block: 1.35rem;
+    min-height: 4.5rem;
+    color: var(--color-white);
+    transition: transform 0.3s var(--ease-standard);
+  }
+
+  .pi-related-link-head {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pi-related-link-label {
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    font-weight: 500;
+    color: var(--color-white);
+  }
+
+  .pi-related-link-arrow {
+    color: var(--color-muted-light-text);
+    transition:
+      transform 0.3s var(--ease-standard),
+      color 0.3s var(--ease-standard);
+  }
+
+  .pi-related-link-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted-light-text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pi-related-link:hover {
+      transform: translateX(0.35rem);
+    }
+
+    .pi-related-link:hover .pi-related-link-arrow {
+      transform: translate(0.15rem, -0.15rem);
+      color: var(--color-white);
+    }
+  }
+
+  /* ── 09. Reduced Motion Guarantees ───────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .pi-value-title,
+    .pi-interest-title,
+    .pi-photo-img,
+    .pi-related-link,
+    .pi-related-link-arrow,
+    .pi-value-toggle-bar {
+      transition-duration: 0.01ms !important;
+      transform: none !important;
+    }
+  }
+}

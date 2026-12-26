@@ -1,0 +1,45 @@
+# Case Study Architecture (Prompt 17)
+
+> Establishes the reusable, data-driven project detail page template powering every existing and future `/work/[slug]` route from a single canonical project registry.
+
+---
+
+## 1. Architectural Principles
+
+- **Zero Hardcoded Project Pages**: Every project — existing (`StaffSphere`, `Relay`, `Property25`, `AI Voice Calling Agent`, `Portmic`, `Oops We Did It`) and future — resolves through one dynamic App Router segment: `src/app/work/[slug]/page.tsx`.
+- **Single Canonical Source of Truth**: Homepage Selected Work, featured counts, `/work` filters/views, floating previews, `/work/[slug]` case studies, next-project navigation, and `/sitemap.xml` all consume `PROJECT_REGISTRY` (`src/content/projects/index.ts`) through `src/lib/projects/`.
+- **Server-First Composition**: Project lookup, metadata generation, JSON-LD serialization, semantic headings, metadata columns, overview, and section rendering execute as Server Components. Client Components are strictly scoped to browser concerns (`ProjectCaseStudyController`, `ProjectCover` image error/load handling, `ProjectMedia` error/load handling, `ProjectExternalLinks` magnetic CTA).
+- **Truthful Public Rendering**: Unverified optional fields (`role`, `services`, `year`, `client`, `technologies`, `links`, screenshots, and unauthored sections) are omitted cleanly rather than fabricated or exposed with internal draft notices.
+
+---
+
+## 2. Reusable Page Composition (`ProjectCaseStudy.tsx`)
+
+Every published case study follows an editorial 9-part sequence inspired by Dennis Snellenberg's individual project studies (`dennissnellenberg.com/work/twice`, `/fabric`, `/future-goals`, `/graphichunters`, `/the-damai`, `/aanstekelijk`):
+
+| Order | Section                     | Component                                         | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----- | --------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01    | Global Navigation           | `GlobalNavigation` + `ProjectCaseStudyController` | Syncs contextual `navigationTheme` (`"light"` / `"dark"`) while keeping `Work` active.                                                                                                                                                                                                                                                                                                                                                                                          |
+| 02    | Oversized Project Title     | `ProjectHero`                                     | `clamp(2.35rem, 10vw, 4.75rem)` mobile → `clamp(4rem, 9vw, 10.5rem)` desktop; never truncated; `display: flow-root` prevents `SplitText` margin-collapse CLS.                                                                                                                                                                                                                                                                                                                   |
+| 03    | Editorial Metadata          | `ProjectMetadata` (`CaseStudyMetadata`)           | Semantic `<dl>` adapting cleanly across 2–4 columns from strictly verified fields only.                                                                                                                                                                                                                                                                                                                                                                                         |
+| 04    | Validated External CTA      | `ProjectExternalLinks`                            | Renders circular magnetic `Live site` CTA (`CircularMagneticButton` with native `<a target="_blank" rel="noopener noreferrer">`) straddling the cover's top-right edge on desktop ONLY when a public validated `http(s)` URL exists; secondary links align cleanly above on the left.                                                                                                                                                                                           |
+| 05    | Cover Media Foundation      | `ProjectCover`                                    | Full-width or contained verified image/video cover (`priority` for LCP, `refreshScrollTrigger()` on load) with honest neutral matte fallback or clean omission when missing.                                                                                                                                                                                                                                                                                                    |
+| 06    | Project Overview            | `ProjectOverview`                                 | Asymmetric 7/5 editorial split displaying verified summary, optional description, domain, and focus areas.                                                                                                                                                                                                                                                                                                                                                                      |
+| 07    | Dynamic Case Study Sections | `ProjectSectionRenderer`                          | Exhaustive TypeScript discriminated-union switch across all 23 section types (`overview`, `rich-text`, `challenge`, `solution`, `features`, `technology-stack`, `architecture`, `single-image`, `image-grid`, `gallery`, `laptop`, `browser`, `phone`, `tablet`, `multi-device`, `full-width-media`, `feature-media`, `asymmetric-media`, `video`, `process`, `results`, `quote`, `lessons-learned`). Skips `hidden` and empty sections automatically; zero raw HTML injection. |
+| 08    | Next-Project Scaffold       | `ProjectNavigation` (`CaseStudyNavigation`)       | Dark `#1C1D20` band powered by `getNextProject(project.slug)` via `TransitionLink`; hides next-project link when `<= 1` published project exists (never self-references).                                                                                                                                                                                                                                                                                                       |
+| 09    | Global Footer               | `SiteFooterPlaceholder`                           | Shared layout closing scaffold (final footer crafted in upcoming prompts).                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+---
+
+## 3. Dynamic Lifecycle & Animation Coordination
+
+- `src/app/work/[slug]/page.tsx` keys `<ProjectCaseStudy key={project.id} />` to the stable project ID so project-to-project SPA transitions (`/work/staffsphere` → `/work/relay`) deterministically reset `SplitText`, kill previous GSAP timelines, clear custom cursor state (`resetCursor()`), refresh `ScrollTrigger`, and sync the incoming project's `navigationTheme`.
+- Entrance choreography (`src/lib/animations/caseStudy.ts` — `createCaseStudyEntranceTimeline`) waits for preloader completion, route transition idle state, and `document.fonts.ready`, revealing masked `<h1>` lines (`aria: "none"`), metadata, external CTA, and cover within ~`0.95s` (`~0.65s` simplified, immediate static rendering under `prefers-reduced-motion`).
+
+---
+
+## 4. Scope Boundaries (Readiness for Prompts 18–20)
+
+- **Prompt 18**: Cinematic project hero enhancements, advanced hardware device mockup system, full multi-image galleries, and media parallax.
+- **Prompt 19**: Deep technical storytelling sections, interactive architecture breakdowns, and verified case study copy once confirmed with the owner.
+- **Prompt 20**: Final next-project hover thumbnail reveal & cursor transition choreography.

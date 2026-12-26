@@ -1,0 +1,13 @@
+# Page transition architecture
+
+`TransitionProvider` owns a single in-flight route request. It captures outgoing scroll, resets the contextual cursor, coordinates one `page-transition` lock and waits for `SmoothScrollProvider` to position the incoming page. Regular app links and the navigation drawer use the same coordinator. The [project transition system](./PROJECT_TRANSITION_SYSTEM.md) adds a curved curtain to eligible Work links through the existing `CurvedOverlay` primitive.
+
+| Layer                           | Contract                                                                                                                                                                                                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TransitionLink`                | Native anchors with Next.js `onNavigate` for eligible App Router actions. Same-page hashes delegate to the application's accessible anchor handler. Modified, external, download and new-tab actions retain native behavior.       |
+| `TransitionProvider.navigate`   | Accepts an internal route and optional title, keyboard focus instruction and archive-restoration flag. No-title requests dispatch directly. Title-bearing project requests cover, dispatch and reveal through one mounted curtain. |
+| `SmoothScrollProvider`          | Captures the route and query as a scroll key, releases transient locks on pathname changes, delegates to scroll restoration and signals when the destination is positioned. Back and Forward restore the saved route position.     |
+| Navigation drawer               | The drawer begins its close timeline, releases its `navigation-menu` lock, then hands the destination to the coordinator. Clicking the active route closes the drawer. Browser history closes it without a route push.             |
+| Curtain, preloader and lightbox | Each owning system has its own life cycle and lock. An eligible project request waits for an unobstructed page. Only the transition's own lock is released at transition completion or recovery.                                   |
+
+The coordinator and lock hooks grew out of the existing scroll and drawer work. Prompt 20 adds the previously planned visual curtain for project journeys. [Scroll architecture](./SCROLL_ARCHITECTURE.md) · [Project navigation architecture](./PROJECT_NAVIGATION_ARCHITECTURE.md)

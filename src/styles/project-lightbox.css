@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Project Lightbox (Prompt 18 Sections 32–36)
+   Native <dialog>.showModal(): focus trap, Escape, inert background and top-layer stacking.
+   ========================================================================== */
+
+@layer components {
+  .pl-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background-color: var(--pl-bg, #101113);
+    color: #fff;
+  }
+
+  .pl-dialog:not([open]) {
+    display: none;
+  }
+
+  .pl-dialog::backdrop {
+    background-color: var(--pl-bg, #101113);
+  }
+
+  .pl-header,
+  .pl-footer {
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: max(1rem, env(safe-area-inset-left));
+  }
+
+  .pl-header {
+    top: 0;
+    min-height: 4.5rem;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .pl-footer {
+    bottom: 0;
+    min-height: 5rem;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .pl-counter {
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: #b5b7ba;
+  }
+
+  .pl-counter strong {
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .pl-stage {
+    position: absolute;
+    inset: 4.5rem 1rem 5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .pl-stage {
+      inset: 4.5rem 6rem 5rem;
+    }
+  }
+
+  .pl-image {
+    position: absolute;
+    inset: 0;
+    animation: pl-image-in 0.32s var(--ease-standard) both;
+  }
+
+  @keyframes pl-image-in {
+    from {
+      opacity: 0.001;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .pl-caption {
+    max-width: 48ch;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #b5b7ba;
+  }
+
+  .pl-btn {
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 9999px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease-standard),
+      border-color 0.25s var(--ease-standard);
+  }
+
+  .pl-btn:hover:not(:disabled),
+  .pl-btn:focus-visible {
+    border-color: var(--color-electric-blue);
+    background-color: var(--color-electric-blue);
+  }
+
+  .pl-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .pl-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pl-image {
+      animation: none;
+    }
+
+    .pl-btn {
+      transition: none;
+    }
+  }
+}

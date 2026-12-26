@@ -1,0 +1,694 @@
+/* ==========================================================================
+   About Page Editorial Architecture, Hero, Globe Badge & Portrait (Prompt 21)
+   Primary creative direction: Dennis Snellenberg /about editorial composition.
+   - Surface: Pure White (#FFFFFF) default canvas, Charcoal (#1C1D20) ink
+   - Accent: Electric Blue (#455CE9) reserved strictly for globe sphere,
+     magnetic pill hover fill, wordmark dot & accessible focus indicators
+   - Transform ownership: every animated layer owns one isolated transform
+   - Wrapped in @layer components for clean Tailwind CSS v4 override order.
+   ========================================================================== */
+
+@layer components {
+  .about-page {
+    position: relative;
+    z-index: var(--z-base);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    overflow-x: clip;
+  }
+
+  .about-container {
+    width: 100%;
+    max-width: calc(84rem + var(--container-padding) * 2);
+    margin-inline: auto;
+    padding-inline: max(var(--container-padding), env(safe-area-inset-left));
+  }
+
+  /* ── 01. Oversized Editorial Hero ─────────────────────────────────────── */
+  .about-hero {
+    padding-top: clamp(7rem, 18vw, 9.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .about-hero {
+      padding-top: clamp(8.5rem, 13.5vw, 11.25rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-hero {
+      padding-top: clamp(11.25rem, 15.2vw, 15rem);
+    }
+  }
+
+  .about-hero-eyebrow {
+    margin-bottom: clamp(1rem, 2.2vw, 1.5rem);
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* Display flow-root prevents SplitText margin-collapse CLS */
+  .about-hero-heading {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.038em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    max-width: 78rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .about-hero-heading {
+      font-size: clamp(3rem, 7.5vw, 6rem);
+      line-height: 1.04;
+      letter-spacing: -0.042em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-hero-heading {
+      font-size: clamp(3.5rem, 6.25vw, 8.5rem);
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+    }
+  }
+
+  .about-hero-heading .about-line-mask {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  /* ── 02. Horizontal Divider + Sculptural Electric Blue Globe Badge ───── */
+  .about-hero-divider-row {
+    position: relative;
+    margin-top: clamp(2.25rem, 7vw, 3.5rem);
+    padding-top: 2.75rem;
+    padding-bottom: 3.35rem;
+  }
+
+  @media (min-width: 48rem) {
+    .about-hero-divider-row {
+      margin-top: clamp(3.25rem, 5.5vw, 4.75rem);
+      padding-top: 3.75rem;
+      padding-bottom: 4.15rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-hero-divider-row {
+      margin-top: clamp(4rem, 5.8vw, 6rem);
+      padding-top: 4.875rem;
+      padding-bottom: 5.125rem;
+    }
+  }
+
+  .about-hero-divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(28, 29, 32, 0.17);
+    transform-origin: left center;
+  }
+
+  .about-globe-position {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  @media (min-width: 48rem) {
+    .about-globe-position {
+      right: clamp(1.25rem, 5vw, 3.5rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-globe-position {
+      right: clamp(2.5rem, 7vw, 5.75rem);
+    }
+  }
+
+  .about-globe-entrance,
+  .about-globe-parallax {
+    display: inline-flex;
+  }
+
+  .about-globe-sphere {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-electric-blue);
+    color: var(--color-white);
+    cursor: default;
+    user-select: none;
+  }
+
+  @media (min-width: 48rem) {
+    .about-globe-sphere {
+      width: 7.5rem;
+      height: 7.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-globe-sphere {
+      width: 9.75rem;
+      height: 9.75rem;
+    }
+  }
+
+  .about-globe-svg-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .about-globe-svg-wrap > [data-animated-globe],
+  .about-globe-svg-wrap svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (min-width: 48rem) {
+    .about-globe-svg-wrap {
+      width: 3.625rem;
+      height: 3.625rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-globe-svg-wrap {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+
+  /* ── 03. Personal Introduction & Cinematic Portrait Composition ───────── */
+  .about-profile-section {
+    padding-top: clamp(1rem, 3vw, 2.25rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .about-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(2.5rem, 7vw, 3.75rem);
+    align-items: start;
+  }
+
+  /* Portrait-backed balanced tablet (768px+) & 35% / 65% desktop editorial spread */
+  @media (min-width: 48rem) {
+    .about-profile-grid[data-has-portrait="true"] {
+      grid-template-columns: minmax(15.5rem, 0.44fr) minmax(0, 0.56fr);
+      column-gap: clamp(2rem, 4.5vw, 5.5rem);
+      row-gap: 0;
+    }
+
+    .about-identity-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-profile-grid[data-has-portrait="true"] {
+      grid-template-columns: minmax(19rem, 0.35fr) minmax(0, 0.65fr);
+      column-gap: clamp(3.5rem, 6.5vw, 7rem);
+    }
+
+    .about-profile-grid[data-has-portrait="true"] .about-identity-list {
+      display: block;
+    }
+  }
+
+  /* Honest production text-led spread when approved portrait is not yet supplied:
+     Left ~62% monumental introduction + signature + action; Right ~32% verified identity rail
+     aligned visually beneath the right-hand Electric Blue globe badge. */
+  @media (min-width: 64rem) {
+    .about-profile-grid[data-has-portrait="false"] {
+      grid-template-columns: minmax(0, 1.85fr) minmax(16.5rem, 0.92fr);
+      column-gap: clamp(4rem, 7vw, 7.5rem);
+      row-gap: 0;
+    }
+  }
+
+  /* Left / Primary Introduction Column */
+  .about-intro-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 64rem) {
+    .about-profile-grid[data-has-portrait="true"] .about-intro-col {
+      padding-top: clamp(0.5rem, 2.5vw, 2rem);
+    }
+  }
+
+  .about-intro-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    color: var(--color-charcoal);
+    opacity: 0.72;
+  }
+
+  .about-intro-eyebrow {
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.11em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  .about-intro-lead {
+    display: flow-root;
+    margin-top: clamp(0.95rem, 2vw, 1.35rem);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.4375rem, 2.35vw, 2.5rem);
+    line-height: 1.28;
+    letter-spacing: -0.026em;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    max-width: 34ch;
+    text-wrap: pretty;
+  }
+
+  .about-profile-grid[data-has-portrait="true"] .about-intro-lead {
+    font-size: clamp(1.375rem, 2vw, 2rem);
+    line-height: 1.34;
+    max-width: 28ch;
+  }
+
+  .about-intro-lead .about-line-mask {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .about-intro-paragraphs {
+    margin-top: clamp(1.35rem, 2.6vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    max-width: 54ch;
+  }
+
+  .about-intro-paragraph {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1rem, 1.1vw, 1.1875rem);
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    font-weight: 400;
+    color: var(--color-muted-dark-text);
+    text-wrap: pretty;
+  }
+
+  /* ── 04. Verified Personal Identity Details ───────────────────────────── */
+  .about-identity-rail {
+    width: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .about-profile-grid[data-has-portrait="false"] .about-identity-rail {
+      padding-top: clamp(1.75rem, 3vw, 2.5rem);
+    }
+  }
+
+  .about-identity-list {
+    margin: 0;
+    width: 100%;
+    border-top: 1px solid rgba(28, 29, 32, 0.14);
+  }
+
+  .about-identity-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid rgba(28, 29, 32, 0.14);
+  }
+
+  .about-identity-label {
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  .about-identity-value {
+    margin: 0;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+    line-height: 1.5;
+    font-weight: 450;
+    color: var(--color-charcoal);
+  }
+
+  /* ── 05. Personal Signature & Typographic Wordmark Fallback ───────────── */
+  .about-signature-wrap {
+    margin-top: clamp(2rem, 3.6vw, 2.85rem);
+  }
+
+  .about-signature-figure {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+  }
+
+  .about-signature-svg {
+    width: clamp(7.25rem, 14vw, 12.25rem);
+    height: auto;
+    color: var(--color-charcoal);
+    overflow: visible;
+  }
+
+  .about-signature-img {
+    width: clamp(7.25rem, 14vw, 12.25rem);
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Minimal typographic wordmark — explicitly DM Sans (never fake handwriting) */
+  .about-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-charcoal);
+    user-select: none;
+  }
+
+  .about-wordmark-rule {
+    width: 1.75rem;
+    height: 1px;
+    background-color: rgba(28, 29, 32, 0.32);
+    flex-shrink: 0;
+  }
+
+  .about-wordmark-name {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .about-wordmark-dot {
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-electric-blue);
+    flex-shrink: 0;
+  }
+
+  /* ── 06. Secondary Magnetic Outlined Pill Action ──────────────────────── */
+  .about-action-wrap {
+    margin-top: clamp(2rem, 3.8vw, 2.75rem);
+  }
+
+  .about-action-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.75rem;
+    padding: 0.9rem 1.85rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(28, 29, 32, 0.22);
+    background-color: transparent;
+    color: var(--color-charcoal);
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+    transition:
+      border-color var(--duration-normal) var(--ease-standard),
+      background-color var(--duration-normal) var(--ease-standard),
+      color var(--duration-normal) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .about-action-pill:hover,
+  .about-action-pill:focus-visible {
+    border-color: var(--color-electric-blue);
+  }
+
+  .about-action-pill:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 4px;
+  }
+
+  .about-action-pill:active {
+    transform: scale(0.98);
+  }
+
+  .about-action-pill-fill {
+    position: absolute;
+    left: -15%;
+    top: -35%;
+    width: 130%;
+    height: 170%;
+    border-radius: 50%;
+    background-color: var(--color-electric-blue);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate3d(0, 108%, 0);
+    transition: transform 0.48s var(--ease-page-transition);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .about-action-pill:not([data-reduced="true"]):hover .about-action-pill-fill,
+    .about-action-pill:not([data-reduced="true"]):focus-visible .about-action-pill-fill {
+      transform: translate3d(0, 0%, 0);
+    }
+
+    .about-action-pill:not([data-reduced="true"]):hover .about-action-pill-label,
+    .about-action-pill:not([data-reduced="true"]):focus-visible .about-action-pill-label {
+      color: var(--color-white);
+      transition-delay: 0s;
+    }
+  }
+
+  .about-action-pill[data-reduced="true"] .about-action-pill-fill {
+    display: none;
+  }
+
+  .about-action-pill[data-reduced="true"]:hover,
+  .about-action-pill[data-reduced="true"]:focus-visible {
+    background-color: var(--color-electric-blue);
+    border-color: var(--color-electric-blue);
+    color: var(--color-white);
+  }
+
+  .about-action-pill-label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    transition: color 0.34s var(--ease-page-transition) 0.14s;
+  }
+
+  /* ── 07. Cinematic Portrait Presentation & Separated Layers ────────────── */
+  .about-portrait-col {
+    width: 100%;
+    margin: 0;
+  }
+
+  .about-portrait-frame {
+    position: relative;
+    width: 100%;
+    background-color: var(--color-off-white);
+  }
+
+  .about-portrait-frame[data-aspect="4:5"] {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-portrait-frame[data-aspect="3:4"] {
+    aspect-ratio: 3 / 4;
+  }
+
+  .about-portrait-frame[data-aspect="5:6"] {
+    aspect-ratio: 5 / 6;
+  }
+
+  @media (min-width: 64rem) {
+    .about-portrait-frame {
+      max-height: 55rem;
+    }
+  }
+
+  .about-portrait-pointer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-portrait-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-treatment="desaturated"] .about-portrait-img {
+    filter: saturate(0.84) contrast(1.03);
+  }
+
+  [data-treatment="monochrome"] .about-portrait-img {
+    filter: grayscale(1) contrast(1.04);
+  }
+
+  .about-portrait-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1.25rem;
+    margin-top: 0.9rem;
+    font-family: var(--font-sans-stack);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted-dark-text);
+  }
+
+  .about-portrait-caption-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* Dev-only placeholder frame — strictly omitted from public production /about */
+  .about-portrait-dev-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    background-color: var(--color-off-white);
+    border: 1px dashed rgba(28, 29, 32, 0.28);
+    color: var(--color-charcoal);
+  }
+
+  /* ── 08. Clean Transition Seam Toward Prompts 22–25 & Footer ──────────── */
+  .about-section-transition {
+    padding-top: clamp(4rem, 7.5vw, 6.75rem);
+    padding-bottom: clamp(4.75rem, 8.5vw, 8rem);
+  }
+
+  .about-section-transition-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem;
+    border-top: 1px solid rgba(28, 29, 32, 0.16);
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .about-section-transition-inner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  /* ── 09. Simulated 390px Mobile Preview Scope (Dev Playground Only) ──── */
+  [data-preview-mobile="true"] .about-container {
+    --container-padding: 1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  [data-preview-mobile="true"] .about-hero {
+    padding-top: 4.5rem;
+  }
+
+  [data-preview-mobile="true"] .about-hero-heading {
+    font-size: 2.625rem;
+    line-height: 1.06;
+    letter-spacing: -0.038em;
+  }
+
+  [data-preview-mobile="true"] .about-hero-divider-row {
+    margin-top: 2.25rem;
+    padding-top: 2.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  [data-preview-mobile="true"] .about-globe-position {
+    right: 0.5rem;
+  }
+
+  [data-preview-mobile="true"] .about-globe-sphere {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  [data-preview-mobile="true"] .about-globe-svg-wrap {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  [data-preview-mobile="true"] .about-profile-grid,
+  [data-preview-mobile="true"] .about-profile-grid[data-has-portrait="true"],
+  [data-preview-mobile="true"] .about-profile-grid[data-has-portrait="false"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    column-gap: 0;
+  }
+
+  [data-preview-mobile="true"] .about-intro-col {
+    padding-top: 0;
+  }
+
+  [data-preview-mobile="true"] .about-intro-lead {
+    font-size: 1.4375rem;
+    line-height: 1.32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-action-pill-fill {
+    display: none !important;
+  }
+
+  .about-action-pill:hover,
+  .about-action-pill:focus-visible {
+    background-color: var(--color-electric-blue);
+    border-color: var(--color-electric-blue);
+    color: var(--color-white);
+  }
+}

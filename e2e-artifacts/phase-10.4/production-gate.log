@@ -1,0 +1,31 @@
+
+> sumit-thakur-portfolio@0.1.0 prebuild
+> node scripts/check-content.mjs --vercel-production
+
+
+Portfolio Content & Asset Check (Phase 9.5)
+===========================================
+Projects: 6 published (4 featured, 0 draft)
+Assets:   35 registered (0 real, 35 demo remaining)
+Career:   0 experience, 1 education, 0 certifications
+Offerings:0 skills, 0 services, 0 testimonials
+Public:   0 verified socials, 5 enabled experiments
+
+CRITICAL ERRORS: 0
+
+PUBLICATION WARNINGS (8):
+  [LAUNCH BLOCKER] ASSETS_DEMO_REMAINING: 35 of 35 portfolio assets are still temporary demo/concept visuals awaiting real replacements under public/images/real/.
+  [OPTIONAL] EXPERIENCE_AWAITING_OWNER_DATA: No verified professional experience entries are published yet in src/data/experience.ts.
+  [OPTIONAL] SKILLS_AWAITING_OWNER_APPROVAL: Zero owner-approved skills are published in src/data/technologies.ts (Skills explorer currently renders graceful fallback).
+  [OPTIONAL] SERVICES_AWAITING_OWNER_APPROVAL: All candidate services in src/data/services.ts remain pending-approval until Sumit Thakur confirms commercial offerings.
+  [LAUNCH BLOCKER] RESUME_STILL_DRAFT: Resume PDF is still marked 'draft'. Replace public/resume/sumit-thakur-resume.pdf and verify siteConfig.resume.pdfPath before launch.
+  [LAUNCH BLOCKER] CONTACT_EMAIL_UNCONFIGURED: Public contact email is not verified yet in src/config/site.ts (direct mailto/copy actions stay hidden).
+  [LAUNCH BLOCKER] SOCIALS_UNCONFIGURED: Zero verified public social profiles (GitHub/LinkedIn) are configured in src/config/site.ts.
+  [LAUNCH BLOCKER] SEO_PRODUCTION_ORIGIN_UNCONFIGURED: NEXT_PUBLIC_SITE_URL is not configured to a production HTTPS origin (canonicals/sitemap currently use fallback origin).
+
+Completeness: 2 approved | 5 unverified | 2 demo | 6 missing | 2 n/a
+Status: VALID (0 critical errors) | Launch Ready: NO (6 launch blockers)
+
+Production contact configuration failed (missing_credentials).
+Check: RESEND_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL
+Strict launch check failed: resolve all launch blockers before production launch.

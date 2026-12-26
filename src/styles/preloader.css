@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Cinematic Multilingual Preloader & Reusable CurvedOverlay Styles (Prompt 06)
+   - Fullscreen #1C1D20 editorial surface with #FFFFFF optical typography
+   - Uses 100dvh with 100vh fallback + safe-area insets for mobile browsers
+   - Zero seams: unified SVG curtain inside viewport-locked fixed shell
+   - Wrapped in @layer components for clean Tailwind CSS v4 cascade harmony
+   ========================================================================== */
+
+@layer components {
+  /* Viewport-locked shell guarantees zero horizontal or vertical overflow while the
+     extended SVG curve translates cleanly upward across the frame. */
+  .curved-overlay-shell {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    pointer-events: auto;
+    contain: layout style;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .curved-overlay-curtain {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .curved-overlay-curtain[data-animating="true"] {
+    will-change: transform;
+  }
+
+  /* 1px horizontal/top overscan eliminates subpixel edge gaps at fractional DPRs */
+  .curved-overlay-svg {
+    position: absolute;
+    left: -1px;
+    width: calc(100% + 2px);
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .curved-overlay-svg[data-edge="bottom"] {
+    top: -1px;
+    height: calc(130% + 2px);
+  }
+
+  .curved-overlay-svg[data-edge="top"] {
+    bottom: -1px;
+    height: calc(130% + 2px);
+  }
+
+  .curved-overlay-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Overlapping CSS grid stack prevents any horizontal or vertical layout jump
+     when cycling between Latin, Devanagari, Gurmukhi, and Japanese greetings. */
+  .preloader-greeting-stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-height: 1.6em;
+    color: var(--color-white);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.75rem, 5.2vw, 5rem);
+    font-weight: 400;
+    line-height: 1.38;
+    letter-spacing: -0.025em;
+    text-align: center;
+    user-select: none;
+  }
+
+  @media (min-width: 23.4375rem) {
+    .preloader-greeting-stage {
+      font-size: clamp(2.125rem, 5vw, 5rem);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .preloader-greeting-stage {
+      font-size: clamp(2.25rem, 5vw, 5rem);
+    }
+  }
+
+  .preloader-greeting-item {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.34em;
+    max-width: 100%;
+    padding-block: 0.14em;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .preloader-greeting-item[data-initial-visible="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Optical small circular white bullet preceding each greeting */
+  .preloader-greeting-bullet {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.2em;
+    height: 0.2em;
+    min-width: 8px;
+    min-height: 8px;
+    max-width: 12px;
+    max-height: 12px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-white);
+    transform: translateY(-0.02em);
+  }
+
+  .preloader-greeting-text {
+    display: inline-block;
+    line-height: 1.38;
+    overflow: visible;
+  }
+
+  /* Non-Latin scripts use natural tracking so connected Devanagari/Gurmukhi matras
+     and Japanese kana remain crisp and unclipped. */
+  .preloader-greeting-text[data-non-latin="true"] {
+    letter-spacing: 0em;
+  }
+
+  /* Visually hidden until keyboard focus so the preloader stays completely minimal
+     for visual visitors while remaining instantly skippable for keyboard users. */
+  .preloader-skip-btn {
+    position: fixed;
+    top: max(1.25rem, env(safe-area-inset-top));
+    right: max(1.25rem, env(safe-area-inset-right));
+    z-index: 4;
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    cursor: pointer;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .preloader-skip-btn:focus-visible {
+    clip-path: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Homepage Skills & Services Preview Sections (Phase 9.2 CSS Split)
+   Isolated from full /skills, /services, and /about stylesheets (~57 KB)
+   so the homepage never ships unused route CSS on initial render.
+   ========================================================================== */
+
+@layer components {
+  .sk-home-preview {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-block: clamp(4.5rem, 9vw, 9.5rem);
+    border-top: 1px solid rgba(28, 29, 32, 0.1);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .sk-home-preview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .sk-home-preview-grid {
+      grid-template-columns: minmax(18rem, 0.42fr) minmax(0, 0.58fr);
+      column-gap: clamp(3rem, 5.5vw, 6rem);
+    }
+  }
+
+  .sk-home-preview-tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 24rem) {
+    .sk-home-preview-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .sk-home-preview-tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .sk-home-preview-tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .sk-home-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.25rem;
+    background-color: var(--color-off-white);
+    border: 1px solid rgba(28, 29, 32, 0.08);
+  }
+
+  .sk-home-tile-name {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .sk-home-tile-cat {
+    font-size: 0.78rem;
+    color: var(--color-muted-dark-text);
+  }
+
+  .srv-home-preview {
+    padding-block: clamp(4.5rem, 8.5vw, 9rem);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    border-top: 1px solid rgba(28, 29, 32, 0.12);
+  }
+
+  .srv-home-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .srv-home-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(28, 29, 32, 0.16);
+  }
+
+  .srv-home-item {
+    border-bottom: 1px solid rgba(28, 29, 32, 0.16);
+  }
+
+  .srv-home-row-link {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) 2rem;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding-block: clamp(1.4rem, 2.6vw, 2.25rem);
+    color: var(--color-charcoal);
+    text-decoration: none;
+  }
+
+  .srv-home-num {
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+    color: #5b5d61;
+  }
+
+  .srv-home-row-title {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.8vw, 2.45rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .srv-home-row-summary {
+    margin: 0.45rem 0 0;
+    max-width: 58ch;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #4f5156;
+  }
+
+  .srv-home-row-arrow {
+    justify-self: end;
+    transition: transform 0.3s ease;
+  }
+
+  .srv-home-row-link:hover .srv-home-row-title {
+    transform: translateX(10px);
+  }
+
+  .srv-home-row-link:hover .srv-home-row-arrow {
+    transform: translate(4px, -4px);
+    color: var(--color-electric-blue);
+  }
+}

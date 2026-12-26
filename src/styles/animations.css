@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Foundational Animation, Smooth-Scroll & Interaction Primitives
+   Establishes safe boundaries for Lenis, GSAP, hover sweeps, and reduced motion.
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer components {
+  .transition-editorial {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  /* Button hover fill sweep preparation (lightweight CSS preview prior to Prompt 09 magnetic engine) */
+  .ds-fill-trigger {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .ds-fill-layer {
+    position: absolute;
+    inset: -15%;
+    border-radius: 50%;
+    transform: translateY(115%);
+    transition: transform var(--duration-medium) var(--ease-page-transition);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ds-fill-trigger:not([data-gsap-fill="active"]):not(:disabled):not([aria-disabled="true"]):hover
+      .ds-fill-layer,
+    .ds-fill-trigger:not([data-gsap-fill="active"]):not(:disabled):not(
+        [aria-disabled="true"]
+      ):focus-visible
+      .ds-fill-layer {
+      transform: translateY(0%);
+    }
+  }
+
+  /* Editorial underline hover for TextLink */
+  .ds-link-underline {
+    position: relative;
+  }
+
+  .ds-link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--duration-normal) var(--ease-standard);
+  }
+
+  .ds-link-underline:hover::after,
+  .ds-link-underline:focus-visible::after,
+  .ds-link-underline[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* Editorial numbered contact field focus underline */
+  .ds-field-underline {
+    position: relative;
+  }
+
+  .ds-field-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-normal) var(--ease-standard);
+    pointer-events: none;
+  }
+
+  .ds-field-underline:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  /* Brand signature subtle hover glide (preparation for Phase 2 navigation interactions) */
+  .ds-brand-signature .ds-brand-copy {
+    transition: transform var(--duration-medium) var(--ease-standard);
+  }
+
+  .ds-brand-signature .ds-brand-text {
+    transition: transform var(--duration-medium) var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ds-brand-signature:hover .ds-brand-copy {
+      transform: rotate(360deg);
+    }
+
+    .ds-brand-signature:hover .ds-brand-text {
+      transform: translateX(4px);
+    }
+  }
+
+  /* Pure CSS editorial marquee tracks (pause-on-hover + reduced-motion freeze) */
+  @keyframes ds-marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .ds-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: ds-marquee-scroll var(--marquee-duration, 32s) linear infinite;
+    will-change: transform;
+  }
+
+  .ds-marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+  }
+
+  .ds-marquee-track[data-paused="true"],
+  .ds-marquee-viewport:hover .ds-marquee-track[data-pause-on-hover="true"] {
+    animation-play-state: paused;
+  }
+
+  /* Subtle accessible status pulse */
+  @keyframes ds-status-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  .ds-status-pulse {
+    animation: ds-status-pulse 2.2s var(--ease-standard) infinite;
+  }
+
+  /* Minimal editorial loading bar (no dashboard spinner) */
+  @keyframes ds-loading-sweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(200%);
+    }
+  }
+
+  .ds-loading-bar {
+    animation: ds-loading-sweep 1.3s var(--ease-page-transition) infinite;
+  }
+}
+
+/* Reduced-motion safeguard (OS preference + manual user toggle): content stays 100% readable and interactive */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-motion-preference="reduced"] *,
+:root[data-motion-preference="reduced"] *::before,
+:root[data-motion-preference="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

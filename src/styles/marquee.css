@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Seamless Editorial Marquee System (Prompt 12)
+   - GPU transform isolation without permanent will-change bloat
+   - Optical baseline consistency across 320px–2560px+ viewports
+   - Wrapped in @layer components for Tailwind CSS v4 cascade harmony
+   ========================================================================== */
+
+@layer components {
+  .marquee-shell {
+    position: relative;
+    max-width: 100%;
+  }
+
+  .marquee-viewport {
+    position: relative;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .marquee-track {
+    display: flex;
+    align-items: center;
+  }
+
+  .marquee-unit {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Monumental hero display typography — Dennis Snellenberg editorial scale */
+  .hero-marquee-text {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(4.5rem, 20vw, 8.25rem);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.038em;
+    color: var(--color-white);
+    white-space: nowrap;
+    font-kerning: normal;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-marquee-text {
+      font-size: clamp(6.75rem, 16vw, 13.5rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-marquee-text {
+      font-size: clamp(7.25rem, 17.5vw, 22.5rem);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    transform: none !important;
+  }
+
+  .hero-marquee-text {
+    white-space: normal;
+  }
+}

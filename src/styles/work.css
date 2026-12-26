@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Work Page Editorial Layout, Heading & Archive Closing (Prompt 16)
+   Primary creative reference: https://dennissnellenberg.com/work
+   - Surface: Pure White (#FFFFFF) with Charcoal (#1C1D20) navigation & ink
+   - Accent: Electric Blue (#455CE9) reserved strictly for hover fills, View cursor & focus
+   - Wrapped in @layer components for clean Tailwind CSS v4 override order.
+   ========================================================================== */
+
+@layer components {
+  .work-page {
+    position: relative;
+    z-index: var(--z-base);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+  }
+
+  .work-container {
+    width: 100%;
+    max-width: calc(84rem + var(--container-padding) * 2);
+    margin-inline: auto;
+    padding-inline: max(var(--container-padding), env(safe-area-inset-left));
+  }
+
+  /* Generous Dennis-proportioned Work Page Header Spacing */
+  .work-hero {
+    padding-top: clamp(7rem, 18vw, 9.25rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .work-hero {
+      padding-top: clamp(9.25rem, 14vw, 11.5rem);
+      padding-bottom: clamp(3.5rem, 5.5vw, 5rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .work-hero {
+      padding-top: clamp(10.75rem, 14vw, 14.5rem);
+      padding-bottom: clamp(4.75rem, 6.5vw, 6.75rem);
+    }
+  }
+
+  /* Oversized Editorial Page Heading (natural wrapping — zero forced <br> tags) */
+  .work-heading {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.75rem, 10vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.038em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    max-width: 15ch;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .work-heading {
+      font-size: clamp(3.25rem, 7vw, 5.75rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .work-heading {
+      font-size: clamp(4rem, 7.6vw, 9.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.044em;
+      max-width: 14ch;
+    }
+  }
+
+  /* SplitText descender safety mask cushion */
+  .work-heading .work-line-mask {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  /* Shared Horizontal Control Bar (Filters left | View Switcher right) */
+  .work-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: clamp(2.5rem, 5.5vw, 4.75rem);
+  }
+
+  @media (min-width: 48rem) {
+    .work-toolbar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      /* Leave room for the floating navigation until the outer gutters can carry it. */
+      padding-inline-end: clamp(0rem, 52rem - 50vw, 4.5rem);
+    }
+  }
+
+  /* Minimal Archive Closing Band */
+  .work-closing {
+    padding-top: clamp(4rem, 7.5vw, 6.5rem);
+    padding-bottom: clamp(4.5rem, 8.5vw, 7.5rem);
+  }
+
+  .work-closing-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem;
+    border-top: 1px solid var(--color-border-light-raw);
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  @media (min-width: 48rem) {
+    .work-closing-inner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  /* Empty Filter State (Editorial Minimalism — Zero Illustrations) */
+  .work-empty-state {
+    border-top: 1px solid var(--color-border-light-raw);
+    border-bottom: 1px solid var(--color-border-light-raw);
+    padding-block: clamp(4rem, 9vw, 6.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+}

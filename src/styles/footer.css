@@ -1,0 +1,526 @@
+/* ==========================================================================
+   GLOBAL FOOTER — Route-Aware Cinematic & Compact Dark Editorial Footer
+   Phase 7.5 | Charcoal #1C1D20 · White #FFFFFF · Electric Blue #455CE9
+   ========================================================================== */
+
+.gf-root {
+  position: relative;
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  overflow-x: clip;
+}
+
+.gf-root[data-footer-mode="compact"] {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gf-container {
+  width: 100%;
+  max-width: calc(var(--container-width) + var(--container-padding) * 2);
+  margin-inline: auto;
+  padding-left: max(var(--container-padding), var(--safe-left));
+  padding-right: max(var(--container-padding), var(--safe-right));
+}
+
+/* ── Top Curved Light-to-Dark Entry ─────────────────────────────────────── */
+
+.gf-curve-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(2.5rem, 5.5vw, 5.25rem);
+  margin-top: -1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gf-curve-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Signature Cinematic Contact CTA Band ───────────────────────────────── */
+
+.gf-cta-inner {
+  padding-top: clamp(3.25rem, 7vw, 6.25rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.gf-cta-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.gf-cta-copy {
+  max-width: 56rem;
+}
+
+.gf-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.gf-cta-headline {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.08em;
+  font-size: clamp(2.45rem, 6.8vw, 5.65rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--color-white);
+}
+
+.gf-cta-line-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.45rem);
+}
+
+.gf-line-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.gf-line-inner {
+  display: inline-block;
+}
+
+.gf-portrait-wrap {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.gf-portrait-frame {
+  width: clamp(56px, 7.5vw, 92px);
+  height: clamp(56px, 7.5vw, 92px);
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: var(--color-charcoal-elevated);
+}
+
+.gf-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.gf-portrait-frame:hover .gf-portrait-img {
+  transform: scale(1.05);
+}
+
+.gf-cta-supporting {
+  margin-top: 1.35rem;
+  max-width: 38rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.gf-cta-arrow {
+  display: none;
+  margin-top: 1.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .gf-cta-arrow {
+    display: inline-flex;
+  }
+}
+
+.gf-cta-rule-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  min-height: 9.5rem;
+}
+
+.gf-divider {
+  height: 1px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.18);
+  transform-origin: left center;
+}
+
+.gf-cta-btn-slot {
+  position: absolute;
+  right: clamp(0rem, 6vw, 4.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ── Main Footer Body ───────────────────────────────────────────────────── */
+
+.gf-body {
+  padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.gf-root[data-footer-mode="cinematic"] .gf-body {
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+/* Compact Inline Prompt Strip (Case Study, About, Services, Skills, Experience) */
+.gf-inline-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gf-inline-prompt-label {
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.gf-inline-prompt-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-white);
+  transition: color 0.22s ease;
+}
+
+.gf-inline-prompt-action:hover {
+  color: #9bb0ff;
+}
+
+/* ── Contact & Resume Action Pills ──────────────────────────────────────── */
+
+.gf-contact-strip {
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gf-contact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gf-email-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gf-pill-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.68rem 1.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--color-white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition:
+    background-color 0.24s var(--ease-editorial),
+    border-color 0.24s var(--ease-editorial),
+    transform 0.22s var(--ease-editorial);
+}
+
+.gf-pill-action:hover {
+  background-color: var(--color-electric-blue);
+  border-color: var(--color-electric-blue);
+  transform: translateY(-1px);
+}
+
+.gf-pill-meta {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.76);
+  padding-left: 0.45rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.gf-pill-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gf-pill-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── Navigation, Metadata & Social Grid ─────────────────────────────────── */
+
+.gf-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem 3rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .gf-main-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  }
+}
+
+.gf-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gf-owner-name {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.gf-owner-role {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.gf-meta-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem 2.25rem;
+  margin-top: 1.25rem;
+}
+
+.gf-meta-block {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.gf-meta-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.gf-meta-value {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.gf-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .gf-links-col {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.gf-nav-list,
+.gf-socials-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.4rem;
+}
+
+@media (min-width: 900px) {
+  .gf-nav-list,
+  .gf-socials-list {
+    justify-content: flex-end;
+  }
+}
+
+.gf-nav-link,
+.gf-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.76);
+  transition: color 0.2s ease;
+}
+
+.gf-nav-link:hover,
+.gf-social-link:hover,
+.gf-nav-link--active {
+  color: var(--color-white);
+}
+
+.gf-nav-link--active {
+  font-weight: 500;
+}
+
+/* ── Bottom Bar (Copyright + Back to Top) ───────────────────────────────── */
+
+.gf-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gf-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+}
+
+.gf-copyright-line {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gf-copyright-credit {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.gf-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease;
+}
+
+.gf-privacy-link:hover,
+.gf-privacy-link:focus-visible {
+  color: var(--color-white);
+}
+
+.gf-top-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.gf-top-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--color-white);
+}
+
+.gf-top-btn-icon {
+  display: inline-flex;
+  transition: transform 0.22s ease;
+}
+
+.gf-top-btn:hover .gf-top-btn-icon {
+  transform: translateY(-2px);
+}
+
+/* ── Oversized Editorial Wordmark ───────────────────────────────────────── */
+
+.gf-wordmark-wrap {
+  padding-top: clamp(0.5rem, 2vw, 1.5rem);
+  padding-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  user-select: none;
+}
+
+.gf-wordmark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.gf-wordmark-svg-text {
+  font-family: var(--font-sans-stack);
+  font-size: 138px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* Narrow phone safety (<= 384px): keep Download Draft CV pill crisp on a single line */
+@media (max-width: 24rem) {
+  .gf-pill-action {
+    min-height: var(--touch-target-min);
+    padding: 0.55rem 0.95rem;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .gf-pill-meta {
+    font-size: 0.7rem;
+    padding-left: 0.35rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .gf-nav-link,
+  .gf-social-link,
+  .gf-top-btn,
+  .gf-inline-prompt-action {
+    min-height: var(--touch-target-min);
+  }
+}
+
+/* ── Print Cleanliness ──────────────────────────────────────────────────── */
+
+@media print {
+  [data-global-footer] {
+    display: none !important;
+  }
+}

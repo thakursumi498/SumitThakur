@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Editorial 3D Wireframe Globe, Location Badge & Availability Pulse (Prompt 13)
+   - Dennis Snellenberg-inspired dark charcoal flush location hanger
+   - Lightweight CSS availability pulse paused cleanly under reduced motion & global pause
+   - Wrapped in @layer components for Tailwind CSS v4 cascade harmony
+   ========================================================================== */
+
+@layer components {
+  .location-badge-hanger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.35rem;
+    min-width: 12.25rem;
+    height: 5.25rem;
+    padding: 0.75rem 0.9rem 0.75rem 1.75rem;
+    border-top-right-radius: var(--radius-full);
+    border-bottom-right-radius: var(--radius-full);
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    cursor: default;
+    user-select: none;
+    transition: background-color var(--duration-normal) var(--ease-standard);
+  }
+
+  @media (min-width: 80rem) {
+    .location-badge-hanger {
+      gap: 1.65rem;
+      min-width: 13.75rem;
+      height: 6rem;
+      padding: 0.85rem 1rem 0.85rem 2.125rem;
+    }
+  }
+
+  .location-badge-sphere {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--color-neutral-grey);
+    color: var(--color-white);
+    transition:
+      transform 0.4s var(--ease-standard),
+      background-color var(--duration-normal) var(--ease-standard);
+  }
+
+  .location-badge-label {
+    transition: transform 0.36s var(--ease-standard);
+  }
+
+  /* Restrained fine-pointer micro-interaction (never simulated on touch devices) */
+  @media (hover: hover) and (pointer: fine) {
+    .location-badge-hanger:hover .location-badge-sphere {
+      transform: scale(1.045);
+    }
+
+    .location-badge-hanger:hover .location-badge-label {
+      transform: translateX(2px);
+    }
+
+    .hero-designation-group:hover .hero-arrow-cue {
+      transform: translate3d(4px, 4px, 0);
+      opacity: 0.86;
+    }
+  }
+
+  .hero-arrow-cue {
+    transition:
+      transform 0.32s var(--ease-standard),
+      opacity 0.28s var(--ease-standard);
+  }
+
+  /* Subtle editorial availability ring pulse (3.2s cycle, zero neon glow) */
+  @keyframes availability-ring-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70% {
+      transform: scale(2.35);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.35);
+      opacity: 0;
+    }
+  }
+
+  .availability-pulse-ring {
+    animation: availability-ring-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  [data-motion-paused="true"] .availability-pulse-ring {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-badge-sphere,
+  .location-badge-label,
+  .hero-arrow-cue {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .availability-pulse-ring {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+:root[data-motion-preference="reduced"] .availability-pulse-ring {
+  animation: none !important;
+  opacity: 0 !important;
+}

@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Editorial Layout & Grid System
+   Wrapped in @layer components so Tailwind v4 utility overrides always win.
+   Mobile: 4 columns | Tablet (>= 768px): 8 columns | Desktop (>= 1024px): 12 columns
+   ========================================================================== */
+
+@layer components {
+  .layout-container {
+    width: 100%;
+    margin-inline: auto;
+    padding-left: max(var(--container-padding), var(--safe-left));
+    padding-right: max(var(--container-padding), var(--safe-right));
+  }
+
+  .layout-container--default {
+    max-width: calc(var(--container-width) + var(--container-padding) * 2);
+  }
+
+  .layout-container--content {
+    max-width: calc(var(--content-width) + var(--container-padding) * 2);
+  }
+
+  .layout-container--editorial {
+    max-width: calc(var(--editorial-width) + var(--container-padding) * 2);
+  }
+
+  .layout-container--wide {
+    max-width: calc(var(--container-wide) + var(--container-padding) * 2);
+  }
+
+  .about-container {
+    width: 100%;
+    max-width: calc(84rem + var(--container-padding) * 2);
+    margin-inline: auto;
+    padding-left: max(var(--container-padding), var(--safe-left));
+    padding-right: max(var(--container-padding), var(--safe-right));
+  }
+
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    row-gap: var(--space-lg);
+  }
+
+  @media (min-width: 48rem) {
+    .editorial-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .editorial-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .editorial-grid--tight {
+    row-gap: var(--space-md);
+  }
+
+  .editorial-grid--spacious {
+    row-gap: var(--space-xl);
+  }
+
+  .section-surface {
+    position: relative;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    transition:
+      background-color var(--duration-slow) var(--ease-standard),
+      color var(--duration-slow) var(--ease-standard);
+  }
+
+  .section-pad-sm {
+    padding-block: var(--section-padding-sm);
+  }
+
+  .section-pad-md {
+    padding-block: var(--section-padding-md);
+  }
+
+  .section-pad-lg {
+    padding-block: var(--section-padding-lg);
+  }
+
+  .section-pad-xl {
+    padding-block: var(--section-padding-xl);
+  }
+
+  .full-bleed {
+    width: 100%;
+    position: relative;
+  }
+
+  /* Intentional overflow clip ONLY for marquee/animated full-bleed tracks */
+  .full-bleed--clipped {
+    overflow-x: clip;
+  }
+}

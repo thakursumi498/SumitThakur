@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Global Editorial Navigation, Floating Circular Menu & Curved Drawer (Prompt 10)
+   - Transparent editorial header integrated cleanly with alternating page surfaces
+   - Floating circular magnetic trigger with GSAP scroll-threshold reveal
+   - Full-height curved charcoal side panel (44% desktop / 100vw mobile)
+   - Wrapped in @layer components for Tailwind CSS v4 cascade harmony
+   ========================================================================== */
+
+@layer components {
+  /* Minimal transparent desktop & mobile header sitting naturally at top of document */
+  .nav-header-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-header);
+    background-color: transparent;
+    pointer-events: none;
+  }
+
+  .nav-header-bar a,
+  .nav-header-bar button,
+  .nav-header-bar nav {
+    pointer-events: auto;
+  }
+
+  /* Contextual header contrast tokens (light / dark / grey-hero) */
+  [data-nav-appearance="dark"],
+  [data-nav-appearance="grey-hero"] {
+    --color-text-primary: var(--color-white);
+    --color-text-secondary: var(--color-muted-light-text);
+    --color-accent-text: var(--color-white);
+  }
+
+  [data-nav-appearance="light"] {
+    --color-text-primary: var(--color-charcoal);
+    --color-text-secondary: var(--color-muted-dark-text);
+    --color-accent-text: var(--color-accent-text-light);
+  }
+
+  /* Floating circular hamburger / close control (fixed top-right) */
+  .nav-floating-anchor {
+    position: fixed;
+    top: max(1.25rem, env(safe-area-inset-top));
+    right: max(1.25rem, env(safe-area-inset-right));
+    z-index: var(--z-floating-nav);
+  }
+
+  @media (min-width: 48rem) {
+    .nav-floating-anchor {
+      top: 1.75rem;
+      right: 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav-floating-anchor {
+      top: 2rem;
+      right: 2.5rem;
+    }
+  }
+
+  /* Keep floating trigger cleanly above the open curved drawer (z-nav-overlay: 70 -> 72) */
+  .nav-floating-anchor[data-menu-open="true"] {
+    z-index: 72;
+  }
+
+  .nav-floating-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--duration-normal) var(--ease-standard),
+      border-color var(--duration-normal) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .nav-floating-trigger[data-menu-open="true"] {
+    background-color: var(--color-electric-blue);
+    border-color: transparent;
+  }
+
+  /* Contextual visibility boost when scrolled over dark Charcoal (#1C1D20) sections */
+  :root[data-nav-surface="dark"] .nav-floating-trigger:not([data-menu-open="true"]) {
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+  }
+
+  .nav-floating-trigger:active {
+    transform: scale(0.96);
+  }
+
+  /* Single modal Close button strictly inside role="dialog", pinned top-right of .nav-panel-frame
+     (declared AFTER .nav-floating-trigger so position: absolute takes precedence over position: relative) */
+  .nav-drawer-close-btn {
+    position: absolute;
+    top: max(1.25rem, var(--safe-top));
+    right: max(1.25rem, var(--safe-right));
+    z-index: 10;
+  }
+
+  @media (min-width: 48rem) {
+    .nav-drawer-close-btn {
+      top: 1.75rem;
+      right: 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav-drawer-close-btn {
+      top: 2rem;
+      right: 2.5rem;
+    }
+  }
+
+  /* Centered 2-line hamburger animating smoothly into crisp close icon */
+  .nav-hamburger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .nav-hamburger-line {
+    position: absolute;
+    left: 50%;
+    width: 1.375rem;
+    height: 1.5px;
+    border-radius: 1px;
+    background-color: currentColor;
+    transform-origin: center center;
+    transition:
+      transform 0.36s var(--ease-page-transition),
+      width 0.3s var(--ease-standard),
+      opacity 0.24s var(--ease-standard);
+  }
+
+  .nav-hamburger-line-top {
+    transform: translate(-50%, -4.5px) rotate(0deg);
+  }
+
+  .nav-hamburger-line-bottom {
+    transform: translate(-50%, 4.5px) rotate(0deg);
+  }
+
+  .nav-hamburger[data-open="true"] .nav-hamburger-line-top {
+    transform: translate(-50%, 0px) rotate(45deg);
+  }
+
+  .nav-hamburger[data-open="true"] .nav-hamburger-line-bottom {
+    transform: translate(-50%, 0px) rotate(-45deg);
+  }
+
+  /* Fullscreen overlay shell (overflow hidden prevents horizontal scroll during curved sweep) */
+  .nav-overlay-shell {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-nav-overlay);
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .nav-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(16, 17, 19, 0.56);
+    cursor: pointer;
+  }
+
+  /* Right-side full-height charcoal drawer (100vw mobile, 44-50% desktop) */
+  .nav-panel-frame {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 48rem) {
+    .nav-panel-frame {
+      width: min(62vw, 33rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav-panel-frame {
+      width: min(45vw, 36rem);
+    }
+  }
+
+  /* Seamless left curved SVG boundary (1px overlap prevents hairline seams at fractional DPRs) */
+  .nav-curve-svg {
+    position: absolute;
+    top: -1px;
+    right: calc(100% - 1px);
+    width: 4rem;
+    height: calc(100% + 2px);
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @media (min-width: 48rem) {
+    .nav-curve-svg {
+      width: 7.5rem;
+    }
+  }
+
+  .nav-panel-scroll {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: max(5.25rem, calc(var(--safe-top) + 4.25rem));
+    padding-bottom: max(2rem, calc(var(--safe-bottom) + 1.5rem));
+    padding-left: max(clamp(2rem, 7vw, 4.75rem), calc(var(--safe-left) + 1.75rem));
+    padding-right: max(clamp(1.75rem, 6vw, 4.75rem), calc(var(--safe-right) + 1.5rem));
+  }
+
+  /* Large editorial drawer navigation links */
+  .nav-drawer-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: var(--touch-target-min);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.9rem, 7.8vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--color-white);
+    padding-block: 0.25rem;
+    transition:
+      transform var(--duration-normal) var(--ease-standard),
+      opacity var(--duration-normal) var(--ease-standard),
+      color var(--duration-normal) var(--ease-standard);
+  }
+
+  @media (min-width: 48rem) {
+    .nav-drawer-link {
+      font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+    }
+  }
+
+  /* Keep full drawer hierarchy cleanly visible above the fold on shorter 13"/14" laptop viewports */
+  @media (min-width: 48rem) and (max-height: 50rem) {
+    .nav-panel-scroll {
+      padding-top: 3.25rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .nav-drawer-link {
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      padding-block: 0.0625rem;
+    }
+
+    .nav-panel-footer {
+      margin-top: 1.5rem;
+      padding-top: 0.75rem;
+    }
+  }
+
+  /* Phone landscape safety (e.g. 844x390, 667x375): prevent bottom-edge nav link clipping */
+  @media (max-height: 31.25rem) {
+    .nav-panel-scroll {
+      padding-top: max(1.5rem, calc(var(--safe-top) + 1rem));
+      padding-bottom: max(1.25rem, calc(var(--safe-bottom) + 0.75rem));
+    }
+
+    .nav-panel-scroll nav {
+      margin-top: 0.85rem;
+    }
+
+    .nav-drawer-link {
+      min-height: 2.25rem;
+      font-size: clamp(1.25rem, 4.2dvh, 1.6rem);
+      line-height: 1.1;
+      padding-block: 0.1rem;
+    }
+
+    .nav-panel-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.85rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-drawer-link:hover {
+      transform: translateX(0.65rem);
+    }
+  }
+
+  .nav-drawer-link-dot {
+    position: absolute;
+    left: -1.35rem;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-white);
+    transform: scale(0);
+    opacity: 0;
+    transition:
+      transform 0.28s var(--ease-standard),
+      opacity 0.24s var(--ease-standard);
+  }
+
+  .nav-drawer-link[data-active="true"] .nav-drawer-link-dot,
+  .nav-drawer-link:hover .nav-drawer-link-dot,
+  .nav-drawer-link:focus-visible .nav-drawer-link-dot {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-hamburger-line,
+  .nav-drawer-link,
+  .nav-drawer-link-dot {
+    transition-duration: 0.01ms !important;
+  }
+
+  .nav-drawer-link:hover {
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav-floating-trigger,
+  .nav-drawer-close-btn {
+    border: 2px solid ButtonText;
+  }
+
+  .nav-drawer-link[aria-current="page"],
+  .nav-drawer-link[data-active="true"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .nav-drawer-link-dot {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}

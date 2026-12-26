@@ -1,0 +1,450 @@
+/* ==========================================================================
+   Dynamic Project Case Study Editorial Architecture (Prompt 17)
+   Primary creative reference: https://dennissnellenberg.com/work/[slug]
+   - Supports per-project visual identity (--cs-bg, --cs-fg, --cs-accent,
+     --cs-cover-bg, --cs-media-bg) while preserving portfolio typography & grid.
+   - Wrapped in @layer components for clean Tailwind CSS v4 override order.
+   ========================================================================== */
+
+@layer components {
+  .cs-page {
+    --cs-bg: var(--color-white);
+    --cs-fg: var(--color-charcoal);
+    --cs-accent: var(--color-electric-blue);
+    --cs-cover-bg: #1c1d20;
+    --cs-media-bg: var(--color-off-white);
+    --cs-muted: var(--color-muted-dark-text);
+    --cs-border: var(--color-border-light-raw);
+    --cs-border-subtle: rgba(28, 29, 32, 0.14);
+    --cs-surface-alt: var(--color-off-white);
+
+    position: relative;
+    z-index: var(--z-base);
+    background-color: var(--cs-bg);
+    color: var(--cs-fg);
+  }
+
+  .cs-page[data-project-contrast="light-on-dark"] {
+    --cs-muted: var(--color-muted-light-text);
+    --cs-border: var(--color-border-dark-raw);
+    --cs-border-subtle: rgba(255, 255, 255, 0.16);
+    --cs-surface-alt: #141517;
+  }
+
+  .cs-container {
+    width: 100%;
+    max-width: calc(84rem + var(--container-padding) * 2);
+    margin-inline: auto;
+    padding-inline: max(var(--container-padding), env(safe-area-inset-left));
+  }
+
+  .cs-container--narrow {
+    max-width: calc(74rem + var(--container-padding) * 2);
+  }
+
+  /* ── Project Hero Header (Sections 20–21) ───────────────────────────── */
+  .cs-hero {
+    padding-top: clamp(6.5rem, 22vw, 9.25rem);
+    padding-bottom: clamp(2.25rem, 7vw, 3.5rem);
+  }
+
+  @media (min-width: 48rem) {
+    .cs-hero {
+      padding-top: clamp(9.5rem, 15vw, 12rem);
+      padding-bottom: clamp(3.5rem, 6vw, 5rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cs-hero {
+      padding-top: clamp(10rem, 14vw, 15rem);
+      padding-bottom: clamp(3.75rem, 5.5vw, 6.25rem);
+    }
+  }
+
+  .cs-hero-eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    color: var(--cs-muted);
+  }
+
+  .cs-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    color: var(--cs-muted);
+    transition: color 0.25s var(--ease-standard);
+  }
+
+  .cs-back-link:hover,
+  .cs-back-link:focus-visible {
+    color: var(--cs-fg);
+  }
+
+  /* Oversized Editorial Project Title (never truncated, zero SplitText CLS) */
+  .cs-title {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.75rem, 11vw, 5.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--cs-fg);
+    max-width: 15ch;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 48rem) {
+    .cs-title {
+      font-size: clamp(3.75rem, 8.5vw, 7rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cs-title {
+      font-size: clamp(4.5rem, 9.5vw, 12rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      max-width: 14ch;
+    }
+  }
+
+  /* SplitText descender mask safety contained inside flow-root (zero external margin collapse) */
+  .cs-title .cs-line-mask {
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+
+  .cs-subtitle {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    max-width: 44ch;
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    line-height: 1.45;
+    letter-spacing: -0.014em;
+    color: var(--cs-muted);
+  }
+
+  /* ── Editorial Metadata Row (Sections 22–23) ────────────────────────── */
+  .cs-metadata-band {
+    position: relative;
+    padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  @media (min-width: 64rem) {
+    .cs-metadata-band {
+      padding-bottom: clamp(4.5rem, 6.5vw, 7.5rem);
+    }
+  }
+
+  .cs-metadata-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  @media (min-width: 30rem) {
+    .cs-metadata-grid[data-columns="2"],
+    .cs-metadata-grid[data-columns="3"],
+    .cs-metadata-grid[data-columns="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cs-metadata-grid[data-columns="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cs-metadata-grid[data-columns="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .cs-metadata-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .cs-metadata-label {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--cs-muted);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--cs-border);
+  }
+
+  .cs-metadata-value {
+    margin-top: 1rem;
+    font-size: clamp(0.95rem, 1.1vw, 1.075rem);
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+    color: var(--cs-fg);
+    overflow-wrap: break-word;
+  }
+
+  /* ── Circular External Action Row (Sections 25–26) ─────────────────── */
+  .cs-external-cta-anchor {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.5rem 2.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 64rem) {
+    .cs-external-cta-anchor--overlap {
+      align-items: flex-start;
+      justify-content: flex-end;
+      margin-top: -1.5rem;
+      margin-bottom: -5.25rem;
+      padding-right: clamp(1.5rem, 5vw, 5rem);
+    }
+  }
+
+  .cs-external-circle-cta {
+    width: clamp(7rem, 28vw, 8.5rem);
+    height: clamp(7rem, 28vw, 8.5rem);
+    font-size: 0.9375rem;
+    line-height: 1.15;
+  }
+
+  @media (min-width: 64rem) {
+    .cs-external-circle-cta {
+      width: clamp(9.5rem, 11.5vw, 11rem);
+      height: clamp(9.5rem, 11.5vw, 11rem);
+      font-size: 1rem;
+    }
+  }
+
+  /* ── Project Cover Media (Section 24) ───────────────────────────────── */
+  .cs-cover-section {
+    position: relative;
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .cs-cover-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--cs-cover-bg);
+  }
+
+  .cs-cover-frame--contained {
+    padding: clamp(1.25rem, 3.5vw, 3.5rem);
+  }
+
+  .cs-cover-media-inner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .cs-cover-fallback {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    padding: clamp(1.5rem, 4.5vw, 4rem);
+    background-color: var(--cs-cover-bg);
+    color: var(--color-white);
+  }
+
+  @media (max-width: 47.999rem) {
+    .cs-cover-fallback {
+      aspect-ratio: auto;
+      min-height: 18rem;
+    }
+  }
+
+  /* ── Editorial Overview & Content Sections (Sections 12–13, 27–28) ─── */
+  .cs-section {
+    padding-block: clamp(3.5rem, 7.5vw, 6.75rem);
+  }
+
+  .cs-section--bordered {
+    border-top: 1px solid var(--cs-border-subtle);
+  }
+
+  .cs-section[data-section-theme="light"] {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    --cs-fg: var(--color-charcoal);
+    --cs-muted: var(--color-muted-dark-text);
+    --cs-border: var(--color-border-light-raw);
+    --cs-border-subtle: rgba(28, 29, 32, 0.14);
+  }
+
+  .cs-section[data-section-theme="off-white"] {
+    background-color: var(--color-off-white);
+    color: var(--color-charcoal);
+    --cs-fg: var(--color-charcoal);
+    --cs-muted: var(--color-muted-dark-text);
+    --cs-border: var(--color-border-light-raw);
+    --cs-border-subtle: rgba(28, 29, 32, 0.14);
+  }
+
+  .cs-section[data-section-theme="dark"] {
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    --cs-fg: var(--color-white);
+    --cs-muted: var(--color-muted-light-text);
+    --cs-border: var(--color-border-dark-raw);
+    --cs-border-subtle: rgba(255, 255, 255, 0.16);
+  }
+
+  .cs-editorial-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .cs-editorial-split {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+
+  .cs-eyebrow {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--cs-muted);
+  }
+
+  .cs-lead-statement {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.5rem, 3vw, 2.65rem);
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    font-weight: 420;
+    color: var(--cs-fg);
+    text-wrap: pretty;
+  }
+
+  .cs-body {
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.68;
+    letter-spacing: -0.006em;
+    color: var(--cs-muted);
+    max-width: 58ch;
+  }
+
+  /* ── Cinematic cover variants (Prompt 18) ───────────────────────────── */
+  .cs-cover-bleed {
+    width: 100%;
+  }
+
+  .cs-cover-bleed .pm-frame {
+    max-height: 90svh;
+    min-height: min(52svh, 34rem);
+  }
+
+  .cs-cover-frame--contained .pm-frame {
+    max-height: 84svh;
+  }
+
+  .cs-cover-editorial {
+    padding: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .cs-cover-band {
+    padding-block: clamp(2.5rem, 7vw, 6.5rem);
+    background-color: var(--pm-band-bg, var(--cs-cover-bg));
+  }
+
+  /* ── Case Study Not-Found State (Section 17) ───────────────────────── */
+  .cs-not-found {
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    padding-top: clamp(8rem, 16vw, 13.5rem);
+    padding-bottom: clamp(5rem, 10vw, 8.5rem);
+  }
+
+  /* ── Simulated 390px Mobile Frame (Dev Section 35 Playground Only) ─── */
+  [data-preview-mobile="true"] {
+    --container-padding: 1.25rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-container,
+  [data-preview-mobile="true"] .cs-page .cs-container--narrow {
+    padding-inline: 1.25rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-hero {
+    padding-top: 3.25rem;
+    padding-bottom: 2rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-title {
+    font-size: 2.35rem;
+    line-height: 1.05;
+    letter-spacing: -0.036em;
+    max-width: 100%;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-subtitle {
+    font-size: 1.0625rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-metadata-grid[data-columns],
+  [data-preview-mobile="true"] .cs-page .cs-editorial-split {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-external-cta-anchor--overlap {
+    justify-content: flex-start;
+    margin-top: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-right: 0;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-external-circle-cta {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-cover-fallback {
+    aspect-ratio: auto;
+    min-height: 18rem;
+    padding: 1.5rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .cs-lead-statement {
+    font-size: 1.45rem;
+  }
+
+  [data-preview-mobile="true"] .cs-page .type-heading-lg {
+    font-size: 1.5rem;
+    line-height: 1.18;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-back-link {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Device Mockup System (Prompt 18 Sections 13–19)
+   Pure CSS frames scaled with container query units (cqw) — no Three.js, no logos, no fake OS UI.
+   The frame is decorative; the verified screenshot is the meaningful media.
+   ========================================================================== */
+
+@layer components {
+  .dm-device {
+    --dm-shadow: 0.18;
+    --dm-frame: #1c1d20;
+    --dm-frame-edge: #3a3b3e;
+    --dm-base: #2a2b2e;
+    --dm-base-dark: #1c1d20;
+    --dm-bezel: #0b0b0c;
+  }
+
+  .dm-device[data-frame="silver"] {
+    --dm-frame: #c9cbce;
+    --dm-frame-edge: #b3b5b8;
+    --dm-base: #d6d8da;
+    --dm-base-dark: #b9bbbe;
+  }
+
+  .dm-device[data-frame="space-grey"] {
+    --dm-frame: #2d2e31;
+    --dm-frame-edge: #4a4b4f;
+    --dm-base: #3a3b3f;
+    --dm-base-dark: #25262a;
+  }
+
+  .dm-device[data-frame="light"] {
+    --dm-frame: #e6e7e9;
+    --dm-frame-edge: #d0d1d4;
+    --dm-base: #f1f1f1;
+    --dm-base-dark: #d8d9db;
+  }
+
+  /* ── Laptop ───────────────────────────────────────────────────────── */
+  .dm-laptop {
+    container-type: inline-size;
+    width: 100%;
+    max-width: var(--dm-max, 72rem);
+    margin-inline: auto;
+  }
+
+  .dm-laptop[data-perspective="true"] .dm-laptop-device {
+    transform: perspective(2200px) rotateX(2deg) rotateY(-3deg);
+    transform-origin: 50% 80%;
+  }
+
+  .dm-laptop-lid {
+    position: relative;
+    width: 92%;
+    margin-inline: auto;
+    padding: 1.05cqw 1.05cqw 1.4cqw;
+    border: 1px solid var(--dm-frame-edge);
+    border-radius: 1.5cqw 1.5cqw 0.35cqw 0.35cqw;
+    background-color: var(--dm-bezel);
+    box-shadow: 0 3cqw 5cqw -3.5cqw rgba(0, 0, 0, var(--dm-shadow));
+  }
+
+  .dm-laptop-camera {
+    position: absolute;
+    top: 0.5cqw;
+    left: 50%;
+    width: 0.45cqw;
+    height: 0.45cqw;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.14);
+    transform: translateX(-50%);
+  }
+
+  .dm-laptop-screen {
+    position: relative;
+    aspect-ratio: var(--dm-screen-ar, 16 / 10);
+    overflow: hidden;
+    border-radius: 0.55cqw;
+    background-color: #0b0b0c;
+  }
+
+  .dm-laptop-hinge {
+    width: 100%;
+    height: 0.5cqw;
+    background-color: var(--dm-base-dark);
+  }
+
+  .dm-laptop-base {
+    position: relative;
+    width: 100%;
+    height: 1.35cqw;
+    border-radius: 0 0 2cqw 2cqw / 0 0 1.2cqw 1.2cqw;
+    background-color: var(--dm-base);
+  }
+
+  .dm-laptop-base::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 13cqw;
+    height: 0.55cqw;
+    border-radius: 0 0 0.8cqw 0.8cqw;
+    background-color: var(--dm-base-dark);
+    transform: translateX(-50%);
+  }
+
+  /* ── Browser ──────────────────────────────────────────────────────── */
+  .dm-browser {
+    container-type: inline-size;
+    width: 100%;
+    max-width: var(--dm-max, 72rem);
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--dm-browser-border, rgba(28, 29, 32, 0.16));
+    border-radius: 0.5rem;
+    background-color: var(--dm-browser-chrome, #f1f1f1);
+    box-shadow: 0 2.4cqw 4.5cqw -3.5cqw rgba(0, 0, 0, var(--dm-shadow));
+  }
+
+  .dm-browser[data-frame="charcoal"],
+  .dm-browser[data-frame="space-grey"] {
+    --dm-browser-chrome: #25262a;
+    --dm-browser-border: rgba(255, 255, 255, 0.12);
+    --dm-browser-ink: #b5b7ba;
+  }
+
+  .dm-browser-toolbar {
+    display: flex;
+    min-height: clamp(1.75rem, 3.4cqw, 2.5rem);
+    align-items: center;
+    gap: 0.75rem;
+    padding-inline: clamp(0.6rem, 1.6cqw, 1rem);
+    border-bottom: 1px solid var(--dm-browser-border, rgba(28, 29, 32, 0.12));
+  }
+
+  .dm-browser-dots {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .dm-browser-dots > span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--dm-browser-dot, rgba(102, 104, 107, 0.45));
+  }
+
+  .dm-browser-domain {
+    margin-inline: auto;
+    padding: 0.15rem 0.85rem;
+    border-radius: 9999px;
+    background-color: rgba(102, 104, 107, 0.12);
+    color: var(--dm-browser-ink, #66686b);
+    font-size: clamp(0.6875rem, 0.9cqw, 0.8125rem);
+    line-height: 1.5;
+  }
+
+  .dm-browser-screen {
+    position: relative;
+    aspect-ratio: var(--dm-screen-ar, 16 / 10);
+    overflow: hidden;
+    background-color: #fff;
+  }
+
+  /* ── Phone ────────────────────────────────────────────────────────── */
+  .dm-phone {
+    container-type: inline-size;
+    position: relative;
+    width: var(--dm-phone-w, 100%);
+    max-width: 18rem;
+    aspect-ratio: 9 / 19.2;
+    margin-inline: auto;
+  }
+
+  .dm-phone-body {
+    position: absolute;
+    inset: 0;
+    padding: 2.4cqw;
+    border: 1px solid var(--dm-frame-edge);
+    border-radius: 14cqw;
+    background-color: var(--dm-bezel);
+    box-shadow: 0 8cqw 12cqw -8cqw rgba(0, 0, 0, var(--dm-shadow));
+  }
+
+  .dm-phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 11.8cqw;
+    background-color: #0b0b0c;
+  }
+
+  .dm-phone-island {
+    position: absolute;
+    top: 4.2cqw;
+    left: 50%;
+    z-index: 4;
+    width: 24cqw;
+    height: 6.4cqw;
+    border-radius: 9999px;
+    background-color: #050505;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  /* ── Tablet ───────────────────────────────────────────────────────── */
+  .dm-tablet {
+    container-type: inline-size;
+    width: 100%;
+    max-width: var(--dm-max, 56rem);
+    margin-inline: auto;
+  }
+
+  .dm-tablet-body {
+    padding: 2.6cqw;
+    border: 1px solid var(--dm-frame-edge);
+    border-radius: 4cqw;
+    background-color: var(--dm-bezel);
+    box-shadow: 0 4cqw 7cqw -5cqw rgba(0, 0, 0, var(--dm-shadow));
+  }
+
+  .dm-tablet-screen {
+    position: relative;
+    aspect-ratio: var(--dm-screen-ar, 4 / 3);
+    overflow: hidden;
+    border-radius: 1.4cqw;
+    background-color: #0b0b0c;
+  }
+
+  .dm-tablet[data-orientation="portrait"] {
+    max-width: var(--dm-max, 30rem);
+  }
+
+  /* ── Phone showcase ───────────────────────────────────────────────── */
+  .dm-phones {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 3.4vw, 3.75rem);
+    padding-block: 1rem 3rem;
+  }
+
+  .dm-phones > .dm-phone-slot {
+    flex: 0 1 var(--dm-phone-basis, 17rem);
+    min-width: 0;
+  }
+
+  .dm-phones[data-composition="trio"] > .dm-phone-slot:nth-child(2) {
+    flex-basis: 20rem;
+    max-width: 20rem;
+  }
+
+  .dm-phones[data-composition="trio"] > .dm-phone-slot:nth-child(1) > .dm-phone,
+  .dm-phones[data-composition="trio"] > .dm-phone-slot:nth-child(3) > .dm-phone {
+    transform: translateY(2.25rem);
+  }
+
+  .dm-phones[data-composition="asymmetric"] > .dm-phone-slot:nth-child(2) > .dm-phone {
+    transform: translateY(-2.5rem);
+  }
+
+  .dm-phones[data-composition="asymmetric"] > .dm-phone-slot:nth-child(3) > .dm-phone {
+    transform: translateY(2rem);
+  }
+
+  .dm-phones[data-composition="pair"] > .dm-phone-slot:nth-child(2) > .dm-phone {
+    transform: translateY(2.5rem);
+  }
+
+  @media (max-width: 47.99rem) {
+    .dm-phones:not([data-composition="single"]) {
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-inline: 1.25rem;
+      margin-inline: calc(var(--container-padding, 1.25rem) * -1);
+      scrollbar-width: none;
+    }
+
+    .dm-phones:not([data-composition="single"])::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dm-phones:not([data-composition="single"]) > .dm-phone-slot {
+      flex: 0 0 min(72%, 15.5rem);
+      max-width: none !important;
+      scroll-snap-align: center;
+    }
+
+    .dm-phones:not([data-composition="single"]) .dm-phone {
+      transform: none !important;
+    }
+  }
+
+  /* ── Multi-device compositions ────────────────────────────────────── */
+  .dm-multi {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-bottom: 7cqw;
+  }
+
+  .dm-multi > .dm-multi-primary {
+    width: 88%;
+    margin-inline: auto;
+  }
+
+  .dm-multi > .dm-multi-phone {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    width: 16.5%;
+  }
+
+  .dm-multi > .dm-multi-tablet {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 20%;
+  }
+
+  .dm-multi[data-composition="laptop-tablet-phone"] > .dm-multi-primary,
+  .dm-multi[data-composition="tablet-phone"] > .dm-multi-primary {
+    width: 78%;
+  }
+
+  .dm-multi[data-composition="dual-desktop"] {
+    padding-bottom: 0;
+  }
+
+  .dm-multi[data-composition="dual-desktop"] > .dm-multi-primary {
+    width: 70%;
+    margin-inline: 0 auto;
+  }
+
+  .dm-multi[data-composition="dual-desktop"] > .dm-multi-secondary {
+    width: 62%;
+    margin: -8cqw 0 0 auto;
+    position: relative;
+  }
+
+  @container (max-width: 42rem) {
+    .dm-multi {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      padding-bottom: 0;
+    }
+
+    .dm-multi > .dm-multi-primary,
+    .dm-multi[data-composition="laptop-tablet-phone"] > .dm-multi-primary,
+    .dm-multi[data-composition="tablet-phone"] > .dm-multi-primary,
+    .dm-multi[data-composition="dual-desktop"] > .dm-multi-primary {
+      width: 100%;
+    }
+
+    .dm-multi > .dm-multi-phone,
+    .dm-multi > .dm-multi-tablet {
+      position: static;
+      width: min(15rem, 62%);
+      margin-inline: auto;
+    }
+
+    .dm-multi[data-composition="dual-desktop"] > .dm-multi-secondary {
+      width: 100%;
+      margin: 0;
+    }
+  }
+}

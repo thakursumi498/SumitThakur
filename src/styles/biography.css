@@ -1,0 +1,772 @@
+/* ==========================================================================
+   About Page Biography & Editorial Storytelling System (Prompt 22)
+   Primary creative direction: Dennis Snellenberg editorial restraint paired
+   with Studio Freight / Instrument long-form chapter pacing.
+   - Surface: Pure White (#FFFFFF) narrative ground + optional Charcoal (#1C1D20)
+     statement break + Electric Blue (#455CE9) active chapter & reading progress
+   - Zero permanent opacity: 0 on static prose (100% readable without JavaScript)
+   - Wrapped in @layer components for clean Tailwind CSS v4 override order.
+   ========================================================================== */
+
+@layer components {
+  .bio-section {
+    position: relative;
+    z-index: var(--z-base);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+  }
+
+  .bio-container {
+    width: 100%;
+    max-width: calc(84rem + var(--container-padding) * 2);
+    margin-inline: auto;
+    padding-inline: max(var(--container-padding), env(safe-area-inset-left));
+  }
+
+  /* ── 01. Biography Section Entry Header ──────────────────────────────── */
+  .bio-header {
+    padding-top: clamp(3.5rem, 6.5vw, 6.25rem);
+    padding-bottom: clamp(3rem, 5.5vw, 5.25rem);
+  }
+
+  .bio-header-rule {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(28, 29, 32, 0.16);
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .bio-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: clamp(1.1rem, 2.2vw, 1.75rem);
+  }
+
+  .bio-eyebrow {
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-muted-dark-text);
+  }
+
+  .bio-reading-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans-stack);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    font-weight: 450;
+    color: var(--color-muted-dark-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bio-reading-time::before {
+    content: "";
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: var(--radius-full);
+    background-color: rgba(28, 29, 32, 0.35);
+  }
+
+  .bio-title {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2.25rem, 8.2vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.036em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    max-width: 22ch;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .bio-title {
+      font-size: clamp(2.75rem, 5.8vw, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bio-title {
+      font-size: clamp(3rem, 5.1vw, 5.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.042em;
+    }
+  }
+
+  .bio-header-support {
+    margin-top: clamp(1.25rem, 2.4vw, 1.85rem);
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+    line-height: 1.62;
+    color: var(--color-muted-dark-text);
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
+
+  /* ── 02. Editorial Grid & Sticky Chapter Navigation ──────────────────── */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .bio-grid[data-has-nav="true"] {
+      grid-template-columns: minmax(13.25rem, 0.24fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 5.5vw, 6.25rem);
+    }
+  }
+
+  /* Desktop sticky sidebar (hidden on < 1024px — mobile uses compact native <details>) */
+  .bio-nav-aside {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .bio-nav-aside {
+      display: block;
+    }
+
+    .bio-nav-aside[data-sticky="true"] {
+      position: sticky;
+      top: 7.25rem;
+      align-self: start;
+    }
+  }
+
+  .bio-nav-shell {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 1.125rem;
+  }
+
+  /* Thin 1.5px Electric Blue GPU scaleY reading progress line */
+  .bio-progress-track {
+    position: relative;
+    width: 1.5px;
+    flex-shrink: 0;
+    background-color: rgba(28, 29, 32, 0.14);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .bio-progress-fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-electric-blue);
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .bio-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .bio-nav-link {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.25rem;
+    font-family: var(--font-sans-stack);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--color-muted-dark-text);
+    transition:
+      color 0.28s var(--ease-standard),
+      transform 0.28s var(--ease-standard);
+  }
+
+  .bio-nav-link:hover,
+  .bio-nav-link:focus-visible {
+    color: var(--color-charcoal);
+  }
+
+  .bio-nav-link:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .bio-nav-link[aria-current="location"] {
+    color: var(--color-charcoal);
+    font-weight: 500;
+  }
+
+  .bio-nav-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-electric-blue);
+    flex-shrink: 0;
+    transform: scale(0);
+    opacity: 0;
+    transition:
+      transform 0.3s var(--ease-standard),
+      opacity 0.25s var(--ease-standard);
+  }
+
+  .bio-nav-link[aria-current="location"] .bio-nav-dot {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .bio-nav-num {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--color-muted-dark-text);
+    flex-shrink: 0;
+    transition: color 0.28s var(--ease-standard);
+  }
+
+  .bio-nav-link[aria-current="location"] .bio-nav-num {
+    color: var(--color-electric-blue);
+  }
+
+  /* Mobile / Tablet compact native expandable chapter jump index (< 1024px) */
+  .bio-mobile-index {
+    margin-bottom: clamp(2.25rem, 6vw, 3.25rem);
+    border-top: 1px solid rgba(28, 29, 32, 0.14);
+    border-bottom: 1px solid rgba(28, 29, 32, 0.14);
+  }
+
+  @media (min-width: 64rem) {
+    .bio-mobile-index {
+      display: none;
+    }
+  }
+
+  .bio-mobile-index-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding-block: 0.75rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-sans-stack);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-charcoal);
+  }
+
+  .bio-mobile-index-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .bio-mobile-index-chevron {
+    display: inline-block;
+    color: var(--color-muted-dark-text);
+    transition: transform 0.28s var(--ease-standard);
+  }
+
+  .bio-mobile-index[open] .bio-mobile-index-chevron {
+    transform: rotate(180deg);
+  }
+
+  .bio-mobile-index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  /* ── 03. Narrative Chapters & Rhythm ─────────────────────────────────── */
+  .bio-chapters-flow {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bio-chapter {
+    scroll-margin-top: 6rem;
+    padding-block: clamp(3.25rem, 8vw, 4.75rem);
+    border-top: 1px solid rgba(28, 29, 32, 0.12);
+  }
+
+  .bio-chapter:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .bio-chapter {
+      padding-block: clamp(4.5rem, 7.5vw, 6.75rem);
+    }
+
+    .bio-chapter:first-child {
+      padding-top: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bio-chapter {
+      padding-block: clamp(5.5rem, 8vw, 8.25rem);
+    }
+
+    .bio-chapter:first-child {
+      padding-top: 0;
+    }
+  }
+
+  .bio-chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem 1.25rem;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .bio-chapter-number {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(0.8125rem, 0.9vw, 0.9375rem);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted-dark-text);
+    transition: color 0.3s var(--ease-standard);
+  }
+
+  .bio-chapter[data-chapter-active="true"] .bio-chapter-number {
+    color: var(--color-electric-blue);
+  }
+
+  .bio-chapter-heading {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2rem, 8vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    max-width: 20ch;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .bio-chapter-heading {
+      font-size: clamp(2.25rem, 5.2vw, 4rem);
+      line-height: 1.07;
+      letter-spacing: -0.036em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bio-chapter-heading {
+      font-size: clamp(2.5rem, 4.2vw, 4.75rem);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  .bio-chapter-heading .bio-line-mask {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .bio-chapter-body {
+    margin-top: clamp(1.5rem, 3.2vw, 2.75rem);
+  }
+
+  /* Long-Form Editorial Prose */
+  .bio-prose {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+    max-width: 62ch;
+  }
+
+  .bio-paragraph {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.03125rem, 1.1vw, 1.25rem);
+    line-height: 1.72;
+    letter-spacing: -0.004em;
+    font-weight: 400;
+    color: #2c2e33;
+    text-wrap: pretty;
+  }
+
+  .bio-subheading {
+    margin-top: 0.75rem;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .bio-quotation {
+    margin: 0.5rem 0;
+    padding-left: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-left: 2px solid var(--color-electric-blue);
+  }
+
+  .bio-quotation-text {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.1875rem, 1.65vw, 1.5rem);
+    line-height: 1.48;
+    letter-spacing: -0.016em;
+    font-weight: 400;
+    color: var(--color-charcoal);
+  }
+
+  .bio-quotation-cite {
+    display: block;
+    margin-top: 0.65rem;
+    font-style: normal;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* ── 04. Editorial Layout Variants (A–F) ─────────────────────────────── */
+  .bio-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.25rem);
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .bio-split-layout[data-direction="text-left"] {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      column-gap: clamp(2.75rem, 5vw, 5.25rem);
+    }
+
+    .bio-split-layout[data-direction="image-left"] {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      column-gap: clamp(2.75rem, 5vw, 5.25rem);
+    }
+  }
+
+  .bio-fullwidth-wrap {
+    margin-top: clamp(2.25rem, 4.5vw, 4.25rem);
+  }
+
+  /* Two-image asymmetrical composition (Variant F) */
+  .bio-image-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 48rem) {
+    .bio-image-pair[data-ratio="60:40"] {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 3.75rem);
+    }
+
+    .bio-image-pair[data-ratio="65:35"] {
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 3.75rem);
+    }
+
+    .bio-image-pair[data-offset="true"] .bio-image-pair-secondary {
+      margin-top: clamp(2.25rem, 5vw, 4.75rem);
+    }
+  }
+
+  /* Editorial Photography Frame & Treatments */
+  .bio-editorial-figure {
+    margin: 0;
+    width: 100%;
+  }
+
+  .bio-editorial-frame {
+    position: relative;
+    width: 100%;
+    background-color: var(--color-off-white);
+  }
+
+  .bio-editorial-frame--fullwidth {
+    max-height: 44rem;
+  }
+
+  .bio-editorial-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-bio-treatment="desaturated"] .bio-editorial-img {
+    filter: saturate(0.84) contrast(1.03);
+  }
+
+  [data-bio-treatment="monochrome"] .bio-editorial-img {
+    filter: grayscale(1) contrast(1.04);
+  }
+
+  [data-bio-treatment="warm-neutral"] .bio-editorial-img {
+    filter: sepia(0.08) saturate(0.92) contrast(1.02);
+  }
+
+  .bio-editorial-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+    margin-top: 0.9rem;
+    font-family: var(--font-sans-stack);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted-dark-text);
+  }
+
+  .bio-editorial-caption-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted-dark-text);
+  }
+
+  /* ── 05. Oversized Personal Statement & Dark Editorial Band ──────────── */
+  .bio-statement-inline {
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .bio-statement-text {
+    display: flow-root;
+    font-family: var(--font-sans-stack);
+    font-size: clamp(2rem, 7.6vw, 3.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.034em;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--color-charcoal);
+    max-width: 24ch;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .bio-statement-text {
+      font-size: clamp(2.5rem, 5.4vw, 5rem);
+      line-height: 1.1;
+      letter-spacing: -0.038em;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bio-statement-text {
+      font-size: clamp(3rem, 5.4vw, 6.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.042em;
+    }
+  }
+
+  .bio-statement-note {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+    line-height: 1.6;
+    color: var(--color-muted-dark-text);
+    max-width: 48ch;
+  }
+
+  /* Full-bleed Dark Charcoal Editorial Statement Section (#1C1D20) */
+  .bio-dark-band {
+    position: relative;
+    background-color: var(--color-charcoal);
+    color: var(--color-white);
+    padding-block: clamp(5rem, 11vw, 12.5rem);
+    margin-block: clamp(2rem, 4.5vw, 4rem);
+  }
+
+  .bio-dark-band .bio-eyebrow {
+    color: var(--color-muted-light-text);
+  }
+
+  .bio-dark-band .bio-statement-text {
+    color: var(--color-white);
+    max-width: 22ch;
+  }
+
+  .bio-dark-band .bio-statement-note {
+    color: var(--color-muted-light-text);
+  }
+
+  .bio-dark-band .about-wordmark-rule {
+    background-color: rgba(255, 255, 255, 0.32);
+  }
+
+  .bio-dark-band .about-wordmark-name {
+    color: var(--color-white);
+  }
+
+  /* ── 06. Related Published Project References ────────────────────────── */
+  .bio-related-group {
+    margin-top: clamp(2rem, 3.8vw, 3rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(28, 29, 32, 0.12);
+    max-width: 62ch;
+  }
+
+  .bio-related-list {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bio-related-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.125rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid rgba(28, 29, 32, 0.1);
+    color: var(--color-charcoal);
+    transition: color 0.28s var(--ease-standard);
+  }
+
+  .bio-related-link:hover,
+  .bio-related-link:focus-visible {
+    color: var(--color-electric-blue);
+  }
+
+  .bio-related-link:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 3px;
+  }
+
+  .bio-related-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted-dark-text);
+    flex-shrink: 0;
+  }
+
+  .bio-related-arrow {
+    transition: transform 0.3s var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bio-related-link:hover .bio-related-arrow,
+    .bio-related-link:focus-visible .bio-related-arrow {
+      transform: translate3d(4px, -4px, 0);
+    }
+  }
+
+  /* ── 07. Biography Conclusion Band ───────────────────────────────────── */
+  .bio-conclusion {
+    padding-top: clamp(3.5rem, 6.5vw, 6rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .bio-conclusion-inner {
+    border-top: 1px solid rgba(28, 29, 32, 0.16);
+    padding-top: clamp(2.5rem, 5vw, 4.25rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    max-width: 46rem;
+  }
+
+  .bio-conclusion-heading {
+    font-family: var(--font-sans-stack);
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 450;
+    color: var(--color-charcoal);
+    text-wrap: pretty;
+  }
+
+  /* ── 08. Simulated 390px Mobile Preview Scope (Dev Playground Only) ──── */
+  [data-preview-mobile="true"] .bio-container {
+    --container-padding: 1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  [data-preview-mobile="true"] .bio-grid,
+  [data-preview-mobile="true"] .bio-grid[data-has-nav="true"],
+  [data-preview-mobile="true"] .bio-split-layout,
+  [data-preview-mobile="true"] .bio-split-layout[data-direction="text-left"],
+  [data-preview-mobile="true"] .bio-split-layout[data-direction="image-left"],
+  [data-preview-mobile="true"] .bio-image-pair,
+  [data-preview-mobile="true"] .bio-image-pair[data-ratio="60:40"],
+  [data-preview-mobile="true"] .bio-image-pair[data-ratio="65:35"] {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  [data-preview-mobile="true"] .bio-nav-aside {
+    display: none;
+  }
+
+  [data-preview-mobile="true"] .bio-mobile-index {
+    display: block;
+  }
+
+  [data-preview-mobile="true"] .bio-image-pair[data-offset="true"] .bio-image-pair-secondary {
+    margin-top: 0;
+  }
+
+  [data-preview-mobile="true"] .bio-title {
+    font-size: 2.35rem;
+    line-height: 1.07;
+  }
+
+  [data-preview-mobile="true"] .bio-chapter-heading {
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  [data-preview-mobile="true"] .bio-statement-text {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  [data-preview-mobile="true"] .bio-paragraph {
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-nav-dot,
+  .bio-nav-link,
+  .bio-related-arrow,
+  .bio-mobile-index-chevron {
+    transition: none !important;
+  }
+
+  .bio-related-link:hover .bio-related-arrow,
+  .bio-related-link:focus-visible .bio-related-arrow {
+    transform: none !important;
+  }
+}

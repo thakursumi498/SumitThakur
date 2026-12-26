@@ -1,0 +1,1512 @@
+/* ============================================================================
+ * Prompt 29 — Service Delivery Methodology & Interactive Project Workflow
+ * Pure White (#FFFFFF) Introduction & Collaboration Principles,
+ * Off-White (#F1F1F1) Engineering Methodology, Charcoal (#1C1D20) Sticky Process,
+ * Electric Blue (#455CE9 / #8DA2FF on dark) active progress & accents.
+ * ============================================================================ */
+
+/* ── 01. Process Introduction (Pure White #FFFFFF) ────────────────────────── */
+.proc-intro-section {
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  padding-block: clamp(4.5rem, 9.5vw, 10rem) clamp(3.5rem, 7vw, 6.5rem);
+  scroll-margin-top: 5.5rem;
+}
+
+.proc-intro-heading-wrap {
+  margin-top: clamp(1rem, 2.2vw, 1.75rem);
+  max-width: 78rem;
+}
+
+.proc-intro-heading {
+  margin: 0;
+  font-size: clamp(2.5rem, 7.2vw, 7.75rem);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.042em;
+  color: var(--color-charcoal);
+  white-space: pre-line;
+  display: flow-root;
+}
+
+.proc-intro-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 4.8vw, 4.25rem);
+}
+
+.proc-intro-copy {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.65;
+  color: #4f5156;
+}
+
+.proc-intro-rule {
+  margin-top: clamp(3rem, 5.5vw, 5rem);
+  height: 1px;
+  width: 100%;
+  background-color: rgba(28, 29, 32, 0.16);
+}
+
+/* ── 02. Cinematic Charcoal Sticky Process Experience ─────────────────────── */
+.proc-experience-section {
+  position: relative;
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  /* NOTE: clip (never hidden) preserves native CSS position: sticky! */
+  overflow-x: clip;
+  scroll-margin-top: 4rem;
+}
+
+.proc-experience-body {
+  padding-top: clamp(4rem, 8vw, 8.5rem);
+  padding-bottom: clamp(5rem, 9.5vw, 10rem);
+}
+
+.proc-eyebrow-dark {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b4b7bd;
+}
+
+/* Context Selector (only shown when approved service variations exist) */
+.proc-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.proc-context-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 36rem;
+}
+
+.proc-context-summary {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #c5c8ce;
+}
+
+.proc-context-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.proc-context-pill {
+  min-height: 2.75rem;
+  padding: 0.45rem 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #e4e6eb;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.proc-context-pill:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--color-white);
+}
+
+.proc-context-pill--active {
+  border-color: var(--color-electric-blue);
+  background-color: var(--color-electric-blue);
+  color: var(--color-white);
+}
+
+/* Mobile Compact Stage Directory (< 1024px) */
+.proc-mobile-index {
+  margin-bottom: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.75rem;
+  background-color: #252629;
+}
+
+.proc-mobile-index-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: #c5c8ce;
+  cursor: pointer;
+}
+
+.proc-mobile-index-summary::-webkit-details-marker {
+  display: none;
+}
+
+.proc-mobile-index-current {
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.proc-mobile-index-count {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8da2ff;
+  flex-shrink: 0;
+}
+
+.proc-mobile-index-nav {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.proc-mobile-index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.proc-mobile-index-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  color: #d4d7dd;
+  text-decoration: none;
+}
+
+.proc-mobile-index-link[aria-current="location"] {
+  border-color: var(--color-electric-blue);
+  background-color: var(--color-electric-blue);
+  color: var(--color-white);
+}
+
+/* 35 : 65 Sticky Split Layout */
+.proc-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .proc-mobile-index {
+    display: none;
+  }
+
+  .proc-split-grid {
+    grid-template-columns: minmax(17rem, 0.35fr) minmax(0, 0.65fr);
+    column-gap: clamp(3.5rem, 6vw, 6.25rem);
+  }
+}
+
+.proc-sticky-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Native CSS sticky strictly on desktop viewports with safe height (>= 660px) */
+@media (min-width: 64rem) and (min-height: 41.25rem) {
+  .proc-sticky-col {
+    position: sticky;
+    top: 6.75rem;
+  }
+}
+
+.proc-sticky-heading {
+  margin: 0;
+  font-size: clamp(2.15rem, 3.8vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.036em;
+  color: var(--color-white);
+  white-space: pre-line;
+}
+
+/* Clipped Tabular Stage Counter (`01 / 06`) */
+.proc-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.proc-counter-slot {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.proc-counter-active {
+  display: inline-block;
+  min-width: 2ch;
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-white);
+}
+
+.proc-counter-sep,
+.proc-counter-total {
+  font-size: 0.95rem;
+  color: #b4b7bd;
+}
+
+/* Vertical Progress Timeline & Semantic Stage Navigation */
+.proc-timeline-nav {
+  position: relative;
+  display: none;
+  padding-left: 1.45rem;
+}
+
+@media (min-width: 64rem) {
+  .proc-timeline-nav {
+    display: block;
+  }
+}
+
+.proc-timeline-track {
+  position: absolute;
+  left: 0.35rem;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  width: 2px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.proc-timeline-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-electric-blue);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.proc-timeline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.proc-timeline-item {
+  position: relative;
+}
+
+.proc-timeline-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.5rem;
+  padding-block: 0.35rem;
+  color: #b4b7bd;
+  font-size: 0.96rem;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proc-timeline-dot {
+  position: absolute;
+  left: -1.35rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 9999px;
+  background-color: #54575e;
+  border: 1.5px solid var(--color-charcoal);
+  transition:
+    transform 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.proc-timeline-item[data-state="passed"] .proc-timeline-dot {
+  background-color: #8da2ff;
+}
+
+.proc-timeline-item[data-state="active"] .proc-timeline-dot {
+  background-color: var(--color-electric-blue);
+  transform: scale(1.45);
+}
+
+.proc-timeline-item[data-state="active"] .proc-timeline-link {
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.proc-nav-num {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proc-timeline-link:hover {
+    color: var(--color-white);
+    transform: translateX(6px);
+  }
+
+  .proc-timeline-link:hover .proc-timeline-dot {
+    background-color: var(--color-electric-blue);
+  }
+}
+
+/* Focus rings across Process interactive elements */
+.proc-context-pill:focus-visible,
+.proc-mobile-index-summary:focus-visible,
+.proc-mobile-index-link:focus-visible,
+.proc-timeline-link:focus-visible,
+.proc-skills-link:focus-visible,
+.proc-project-pill:focus-visible {
+  outline: 2px solid #8da2ff;
+  outline-offset: 4px;
+}
+
+/* ── 03. Scrollable Process Chapters ──────────────────────────────────────── */
+.proc-chapters-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.proc-chapter {
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  scroll-margin-top: 6rem;
+}
+
+.proc-chapter:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.proc-chapter-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.proc-chapter-num {
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #8da2ff;
+}
+
+.proc-chapter-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b4b7bd;
+}
+
+.proc-chapter-title {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 5rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.036em;
+  color: var(--color-white);
+  overflow-wrap: break-word;
+}
+
+.proc-chapter-summary {
+  margin: 1.25rem 0 0;
+  max-width: 58ch;
+  font-size: clamp(1.125rem, 1.55vw, 1.45rem);
+  font-weight: 450;
+  line-height: 1.45;
+  color: #eef0f4;
+}
+
+.proc-chapter-desc {
+  margin: 0.9rem 0 0;
+  max-width: 64ch;
+  font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+  line-height: 1.68;
+  color: #c5c8ce;
+}
+
+.proc-chapter-objective {
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-electric-blue);
+}
+
+.proc-objective-copy {
+  margin: 0.35rem 0 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #d7dae0;
+}
+
+.proc-chapter-block {
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.proc-block-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.proc-block-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #b4b7bd;
+}
+
+/* Activities */
+.proc-activities-grid {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 1.75rem;
+}
+
+@media (min-width: 48rem) {
+  .proc-activities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.proc-activity-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.proc-activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.proc-activity-title,
+.proc-deliverable-title {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.proc-tier-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b4b7bd;
+}
+
+.proc-activity-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #c5c8ce;
+}
+
+/* Deliverables */
+.proc-deliverables-list {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.proc-deliverable-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.proc-deliverable-icon {
+  margin-top: 0.2rem;
+  color: #8da2ff;
+}
+
+.proc-deliverable-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Collaboration Note */
+.proc-collab-callout {
+  margin-top: 1.75rem;
+  padding: 1.15rem 1.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.65rem;
+  background-color: #252629;
+}
+
+.proc-collab-copy {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #d7dae0;
+}
+
+/* Technologies & Related Projects */
+.proc-skills-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #8da2ff;
+  text-decoration: none;
+}
+
+.proc-skills-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.proc-tech-list,
+.proc-project-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.proc-project-links {
+  margin-top: 0.85rem;
+}
+
+.proc-tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.82rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  background-color: #252629;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #eceef2;
+}
+
+.proc-project-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.proc-project-pill:hover {
+  border-color: var(--color-electric-blue);
+  background-color: var(--color-electric-blue);
+}
+
+/* ── 04. Stage Visual Compositions (#252629 Editorial Frame) ──────────────── */
+.proc-chapter-visual {
+  margin-top: 2rem;
+}
+
+.proc-vis-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.proc-vis-frame {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0.75rem;
+  background-color: #252629;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.proc-vis-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.proc-vis-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8da2ff;
+}
+
+.proc-vis-num {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: #b4b7bd;
+}
+
+.proc-vis-caption {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #b4b7bd;
+}
+
+.proc-node-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.55rem;
+  background-color: #1c1d20;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.proc-node-card--accent {
+  border-color: rgba(69, 92, 233, 0.65);
+}
+
+.proc-node-idx {
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #8da2ff;
+}
+
+.proc-node-label {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.proc-node-detail {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #c5c8ce;
+}
+
+/* Discovery Map */
+.proc-discovery-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.proc-discovery-hub {
+  width: 100%;
+  max-width: 22rem;
+  text-align: center;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(69, 92, 233, 0.75);
+  border-radius: 0.65rem;
+  background-color: #1c1d20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.proc-discovery-hub-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-electric-blue);
+}
+
+.proc-discovery-hub-label {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.proc-discovery-hub-detail {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #c5c8ce;
+}
+
+.proc-discovery-bus,
+.proc-planning-connector,
+.proc-arch-bus {
+  width: 100%;
+  height: 2.5rem;
+  display: block;
+}
+
+.proc-discovery-nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+@media (min-width: 40rem) {
+  .proc-discovery-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
+  .proc-discovery-nodes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Planning Requirements Document */
+.proc-planning-doc {
+  display: flex;
+  flex-direction: column;
+}
+
+.proc-planning-doc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.proc-planning-doc-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.proc-planning-doc-tag {
+  font-size: 0.72rem;
+  color: #b4b7bd;
+}
+
+.proc-planning-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .proc-planning-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.proc-planning-group {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0.55rem;
+  background-color: #1c1d20;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.proc-planning-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.proc-planning-group-label {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.proc-priority-pill {
+  padding: 0.12rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c5c8ce;
+}
+
+.proc-priority-pill--core {
+  border-color: var(--color-electric-blue);
+  background-color: rgba(69, 92, 233, 0.22);
+  color: #d6deff;
+}
+
+.proc-planning-items {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #c5c8ce;
+}
+
+.proc-planning-outcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(69, 92, 233, 0.65);
+  border-radius: 0.55rem;
+  background-color: #1c1d20;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.proc-outcome-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background-color: var(--color-electric-blue);
+  flex-shrink: 0;
+}
+
+/* Design Progressive Composition */
+.proc-design-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+@media (min-width: 48rem) {
+  .proc-design-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.proc-design-card {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0.6rem;
+  background-color: #1c1d20;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.proc-design-mini-frame {
+  height: 5.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.45rem;
+  background-color: #252629;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.proc-wire-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.proc-wire-bar {
+  height: 0.45rem;
+  width: 55%;
+  border-radius: 2px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+}
+
+.proc-wire-cols {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0.4rem;
+}
+
+.proc-wire-box {
+  height: 2.4rem;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+}
+
+.proc-ui-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.proc-ui-dots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.proc-ui-dots span {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.proc-ui-hero-line {
+  height: 0.5rem;
+  width: 72%;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.proc-ui-sub-line {
+  height: 0.35rem;
+  width: 50%;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.proc-ui-pill {
+  height: 0.75rem;
+  width: 2.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-electric-blue);
+  margin-top: 0.25rem;
+}
+
+.proc-exp-devices {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.proc-exp-desktop {
+  flex: 1;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.proc-exp-accent-bar {
+  height: 0.35rem;
+  width: 45%;
+  border-radius: 2px;
+  background-color: var(--color-electric-blue);
+}
+
+.proc-exp-line {
+  height: 0.3rem;
+  width: 80%;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.proc-exp-mobile {
+  width: 2.15rem;
+  height: 78%;
+  border: 1px solid rgba(141, 162, 255, 0.55);
+  border-radius: 5px;
+  padding: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.proc-exp-mobile-dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background-color: var(--color-electric-blue);
+}
+
+.proc-design-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Architecture Pipeline (Linear-inspired) */
+.proc-arch-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.proc-arch-pipeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+@media (min-width: 48rem) {
+  .proc-arch-pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.proc-arch-node {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 0.55rem;
+  background-color: #1c1d20;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.proc-arch-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: #c5c8ce;
+  text-align: center;
+}
+
+/* Refinement Evaluation Areas */
+.proc-refine-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.proc-refine-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+@media (min-width: 40rem) {
+  .proc-refine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.proc-refine-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.proc-refine-ring {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  border: 1.5px solid #8da2ff;
+}
+
+.proc-feedback-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  background-color: #1c1d20;
+  font-size: 0.82rem;
+  color: #d7dae0;
+}
+
+.proc-feedback-svg {
+  width: 3rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Delivery Handover */
+.proc-delivery-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.proc-delivery-core {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.55rem;
+  background-color: #1c1d20;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.proc-delivery-core-label {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.proc-delivery-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+@media (min-width: 48rem) {
+  .proc-delivery-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Approved Media & Typography Fallback */
+.proc-media-wrap {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: #1c1d20;
+}
+
+.proc-media-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.proc-typo-fallback {
+  padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.proc-typo-fallback-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+}
+
+.proc-typo-fallback-sub {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #c5c8ce;
+}
+
+/* Iterative Cycle Summary Diagram */
+.proc-iteration-card {
+  margin: 1.5rem 0 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.75rem;
+  background-color: #252629;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.proc-iteration-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+}
+
+.proc-iteration-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.proc-iteration-label {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  background-color: #1c1d20;
+  font-size: 0.82rem;
+  color: var(--color-white);
+}
+
+.proc-iteration-arrow {
+  color: #8da2ff;
+  font-size: 0.85rem;
+}
+
+.proc-iteration-loop-svg {
+  width: 100%;
+  height: 2rem;
+  display: block;
+}
+
+.proc-iteration-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #c5c8ce;
+}
+
+/* ── 05. Engineering Methodology (#F1F1F1) & Collaboration Principles (#FFF) ─ */
+.proc-method-section {
+  background-color: var(--color-off-white);
+  color: var(--color-charcoal);
+  padding-block: clamp(4.5rem, 8.5vw, 9rem);
+}
+
+.proc-collab-section {
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  padding-block: clamp(4.5rem, 8.5vw, 9rem);
+  border-top: 1px solid rgba(28, 29, 32, 0.1);
+}
+
+.proc-method-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.proc-collab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .proc-method-grid {
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+  }
+
+  .proc-collab-grid {
+    grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+  }
+}
+
+.proc-collab-heading {
+  margin: 0.8rem 0 0;
+  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  color: var(--color-charcoal);
+  white-space: pre-line;
+}
+
+.proc-principle-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(28, 29, 32, 0.16);
+}
+
+.proc-principle-row {
+  padding-block: clamp(1.4rem, 2.5vw, 2.1rem);
+  border-bottom: 1px solid rgba(28, 29, 32, 0.16);
+}
+
+.proc-principle-inner {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+}
+
+.proc-principle-num {
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #5b5d61;
+}
+
+.proc-principle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.proc-principle-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.85rem);
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+  color: var(--color-charcoal);
+}
+
+.proc-principle-desc {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #4f5156;
+}
+
+.proc-principle-refs {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+/* ── 06. Process Project Evidence ─────────────────────────────────────────── */
+.proc-evidence-section {
+  background-color: var(--color-off-white);
+  color: var(--color-charcoal);
+  padding-block: clamp(4rem, 7.5vw, 7.5rem);
+  border-top: 1px solid rgba(28, 29, 32, 0.1);
+}
+
+.proc-evidence-head {
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.proc-evidence-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .proc-evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.proc-evidence-card {
+  border-top: 1px solid rgba(28, 29, 32, 0.18);
+  padding-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.proc-evidence-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5b5d61;
+}
+
+.proc-evidence-stage {
+  font-weight: 600;
+  color: var(--color-electric-blue);
+}
+
+.proc-evidence-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  color: var(--color-charcoal);
+}
+
+.proc-evidence-copy {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #4f5156;
+}
+
+.proc-evidence-link {
+  margin-top: 0.25rem;
+}
+
+/* ── 07. Narrow Mobile Refinements & Reduced Motion ───────────────────────── */
+@media (max-width: 47.99rem) {
+  .proc-intro-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .proc-principle-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proc-timeline-link,
+  .proc-timeline-dot,
+  .proc-context-pill,
+  .proc-project-pill {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
